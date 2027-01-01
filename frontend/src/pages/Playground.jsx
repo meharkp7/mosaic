@@ -403,7 +403,7 @@ export default function Playground() {
               <div className="policy-block">
                 <h3>PPO</h3>
                 <p className="policy-meta">
-                  {policies.ppo ? `Checkpoint available${policies.ppo_model ? ` (${policies.ppo_model})` : ''}` : 'No checkpoint — run scripts/run_kuairand_ppo.py'}
+                  {policies.ppo ? `Policy available${policies.ppo_model ? ` (${policies.ppo_model})` : ''} — first step may train on demand` : 'Unavailable'}
                 </p>
                 <div className="button-row">
                   <button className="secondary" onClick={handlePpoStep} disabled={actionsDisabled || !policies.ppo}>

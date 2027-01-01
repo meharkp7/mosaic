@@ -46,26 +46,64 @@ def _kuairand_ppo_path() -> Path:
     return Path(override) if override else ROOT / "experiments" / "kuairand" / "ppo_replay.pt"
 
 
-def _ppo_trainer(sess):
-    """Lazy checkpoint serving. KuaiRand sessions use the replay-trained
-    checkpoint; synthetic sessions use MOSAIC_PPO_CKPT if set. 404 by design
-    when no checkpoint exists for the session source."""
-    import os as _os
-    key = sess.source
-    if key in _KUAIRAND["trainers"]: return _KUAIRAND["trainers"][key]
-    if sess.source == "kuairand":
-        path = _kuairand_ppo_path()
-        if not path.exists(): raise api_error(404, "PPO_NOT_FOUND", "No replay PPO checkpoint. Run: python scripts/run_kuairand_ppo.py")
-        cfg = SCENARIOS[sess.scenario]; data = _kuairand_data()
-        from environment.kuairand_env import KuaiRandEnv
-        tr = PPOTrainer(lambda: KuaiRandEnv(cfg, data), mode="ppo", seed=0); tr.load(str(path))
-    else:
-        path = _os.environ.get("MOSAIC_PPO_CKPT")
-        if not path or not Path(path).exists(): raise api_error(404, "PPO_NOT_FOUND", "PPO runs as a research experiment, not a session policy. See /mosaic/research-summary.")
-        cfg = SCENARIOS[sess.scenario]
+_PPO_LOCK = threading.Lock()
+
+
+def _session_ppo_dir() -> Path:
+    override = os.environ.get("MOSAIC_SESSION_PPO_DIR")
+    return Path(override) if override else ROOT / "experiments" / "session_ppo"
+
+
+def _synthetic_ppo_trainer(sess):
+    """Synthetic-session PPO, in priority order: MOSAIC_PPO_CKPT checkpoint,
+    a previously trained on-demand checkpoint on disk, else train on demand.
+
+    On-demand training uses validation checkpoint selection
+    (environment.checkpointing.train_with_selection), so the served weights
+    are the best-validation snapshot rather than the final — possibly
+    collapsed — checkpoint. The selected trainer is persisted under
+    experiments/session_ppo/ (or MOSAIC_SESSION_PPO_DIR) for reuse."""
+    cfg = SCENARIOS[sess.scenario]
+    path = os.environ.get("MOSAIC_PPO_CKPT")
+    if path and Path(path).exists():
         tr = PPOTrainer(lambda: MosaicEnv(cfg), mode="ppo", seed=0); tr.load(path)
-    _KUAIRAND["trainers"][key] = tr
+        return tr
+    ckpt_dir = _session_ppo_dir(); ckpt_dir.mkdir(parents=True, exist_ok=True)
+    ckpt = ckpt_dir / f"{sess.scenario}.pt"
+    if ckpt.exists():
+        tr = PPOTrainer(lambda: MosaicEnv(cfg), mode="ppo", seed=0); tr.load(str(ckpt))
+        return tr
+    steps = int(os.environ.get("MOSAIC_PPO_TRAIN_STEPS", "8192"))
+    from environment.checkpointing import train_with_selection
+    log.info("training on-demand PPO for scenario=%s steps=%d", sess.scenario, steps)
+    tr, rep = train_with_selection(
+        lambda: PPOTrainer(lambda: MosaicEnv(cfg), mode="ppo", seed=0),
+        sess.scenario, total_steps=steps, interval=max(steps // 2, 512),
+        n_val=10, rollout=512)
+    tr.save(str(ckpt))
+    log.info("on-demand PPO ready scenario=%s selected_step=%s -> %s",
+             sess.scenario, rep["selection"]["selected_step"], ckpt)
     return tr
+
+
+def _ppo_trainer(sess):
+    """Lazy PPO serving, cached per (source, scenario). KuaiRand sessions
+    use the replay-trained checkpoint (404 only when that file is absent);
+    synthetic sessions fall back to on-demand training — see
+    _synthetic_ppo_trainer — so /step/ppo works without a pre-run script."""
+    key = (sess.source, sess.scenario)
+    with _PPO_LOCK:
+        if key in _KUAIRAND["trainers"]: return _KUAIRAND["trainers"][key]
+        if sess.source == "kuairand":
+            path = _kuairand_ppo_path()
+            if not path.exists(): raise api_error(404, "PPO_NOT_FOUND", "No replay PPO checkpoint. Run: python scripts/run_kuairand_ppo.py")
+            cfg = SCENARIOS[sess.scenario]; data = _kuairand_data()
+            from environment.kuairand_env import KuaiRandEnv
+            tr = PPOTrainer(lambda: KuaiRandEnv(cfg, data), mode="ppo", seed=0); tr.load(str(path))
+        else:
+            tr = _synthetic_ppo_trainer(sess)
+        _KUAIRAND["trainers"][key] = tr
+        return tr
 
 app = FastAPI(title="MOSAIC", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -260,9 +298,10 @@ def list_policies(task: str = "medium"):
         res = _load("kuairand/ppo_results.json") or {}
         version = {"checkpoint": str(ckpt.relative_to(ROOT)) if ckpt.is_relative_to(ROOT) else str(ckpt), "sha256_12": h,
                    "train_steps": res.get("steps"), "benchmark": "MOSAIC v1.0 (docs/benchmark_v1.md)"}
-    syn = bool(_os.environ.get("MOSAIC_PPO_CKPT"))
-    return {"task": task, "heuristic": True, "ppo": bool(kr or syn),
-            "ppo_model": "kuairand-replay" if kr else ("env:MOSAIC_PPO_CKPT" if syn else None),
+    syn_ckpt = _os.environ.get("MOSAIC_PPO_CKPT")
+    syn = bool(syn_ckpt and Path(syn_ckpt).exists())
+    return {"task": task, "heuristic": True, "ppo": True,
+            "ppo_model": "kuairand-replay" if kr else ("env:MOSAIC_PPO_CKPT" if syn else "synthetic-ondemand"),
             "ppo_version": version, "sources": ["synthetic", "kuairand"]}
 
 

@@ -106,7 +106,7 @@ Sessions can run on real data: `POST /reset` with `{"source": "kuairand"}` uses 
 
 ### `POST /step/ppo` — trained PPO policy
 
-Serves a checkpoint when one exists for the session source: `experiments/kuairand/ppo_replay.pt` for KuaiRand sessions (train with `scripts/run_kuairand_ppo.py`), or the file named by `MOSAIC_PPO_CKPT` for synthetic sessions. Returns 404 `PPO_NOT_FOUND` when no checkpoint exists.
+Serves a checkpoint when one exists for the session source: `experiments/kuairand/ppo_replay.pt` for KuaiRand sessions (train with `scripts/run_kuairand_ppo.py`), or the file named by `MOSAIC_PPO_CKPT` for synthetic sessions. Synthetic sessions without a checkpoint train one on demand on first use (validation-selected weights via `train_with_selection`, persisted under `experiments/session_ppo/`; budget via `MOSAIC_PPO_TRAIN_STEPS`, default 8192). Returns 404 `PPO_NOT_FOUND` only when a KuaiRand checkpoint file is absent.
 
 ### `GET /observation`
 

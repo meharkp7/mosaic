@@ -49,7 +49,7 @@ test_remaining, test_inference, test_server). Research tests all retained;
 ### Research — algorithms
 1. No RL policy beats the heuristic on engagement (open: training scale, critic, or environment property).
 2. Adaptive PPO final-checkpoint collapse (~80%); CVaR trust cost at tail 2.5.
-3. Recurrent/GRU PPO for partial observability — never implemented; learned-policy oracle-vs-partial study missing.
+3. Recurrent/GRU PPO for partial observability — implemented (`RecurrentScorerActorCritic`, benchmark rows exist); learned-policy oracle-vs-partial study missing.
 4. Deep Pareto-style and feedback-control baselines — named, never implemented as comparators.
 5. Cumulative fatigue: paced episodic budget confirmed negative; a different mechanism (session pacing/recovery scheduling) is untested.
 6. Unified controller with model_consistent belief (the intrinsic-recovery winner) — implemented as a belief kind, not yet evaluated inside the unified controller.
@@ -60,7 +60,7 @@ test_remaining, test_inference, test_server). Research tests all retained;
 10. Drift-delay measured for current-pref (not intrinsic anchors) under long drift.
 ### Simulator/benchmark
 11. Empirical grounding of wellbeing proxies (still purely synthetic); coefficient/budget sensitivity beyond the 0.6 calibration.
-12. Cross-session retention/recovery (users still reset per episode).
+12. Cross-session retention/recovery — implemented (`CrossSessionEnv` carry-over with gap decay, 100% test coverage); long-horizon retention study still open.
 13. Remaining reward-hacking probes (subgroup sacrifice, termination exploitation).
 14. Statistical power: several key comparisons at 2–5 seeds / 20 episodes, no multiple-comparison correction across the full matrix.
 15. Paper synthesis + 2026 prior-art positioning (evidence exists, manuscript does not).
@@ -68,5 +68,5 @@ test_remaining, test_inference, test_server). Research tests all retained;
 16. Session PPO serving: /step/ppo now 404s by design; serving a research checkpoint in-session is unimplemented (frontend hides PPO when unavailable).
 17. Frontend: no unit/e2e tests; dashboard covers research summaries but not interactive policy training.
 18. Reproduce script covers the core subset, not every phase artefact regeneration.
-19. No git repository in the workspace (all checkpoints are file artefacts); CI workflow exists but has not been run against the consolidated tree outside this session.
+19. Git repository and remote exist; checkpoints remain file artefacts. CI ran green at 7bb402e, then failed at 10becfc with zero jobs (invalid `node-version: [20]` list in the new frontend job) — fixed to a scalar in the next commit; first green run of the consolidated tree still pending that push.
 20. YAML configs are documentation-only; scenario configuration still lives in code by design.

@@ -38,7 +38,7 @@
     "25": {
       "induced_true": 0.0266112740929622,
       "err_intrinsic_tracking": 0.3802820248738283,
-      "err_intrinsic_debiased": 0.3813294735147815,
+      "err_intrinsic_debiased": 0.37037270452466375,
       "err_current_tracking": 0.36871208804118066,
       "fatigue": 0.5460363478410695,
       "trust": 0.008645658112523902
@@ -46,7 +46,7 @@
     "50": {
       "induced_true": 0.05471715438708788,
       "err_intrinsic_tracking": 0.3511959677143462,
-      "err_intrinsic_debiased": 0.348923822577121,
+      "err_intrinsic_debiased": 0.3767501935334691,
       "err_current_tracking": 0.3050509111085689,
       "fatigue": 0.5414638669085493,
       "trust": 0.0
@@ -54,7 +54,7 @@
     "100": {
       "induced_true": 0.12702393569383427,
       "err_intrinsic_tracking": 0.3189142570039025,
-      "err_intrinsic_debiased": 0.3131575357294216,
+      "err_intrinsic_debiased": 0.4138425026098196,
       "err_current_tracking": 0.2156723447679548,
       "fatigue": 0.504134539049881,
       "trust": 0.0
@@ -62,7 +62,7 @@
     "200": {
       "induced_true": 0.2541278696537647,
       "err_intrinsic_tracking": 0.35786107849790766,
-      "err_intrinsic_debiased": 0.4050214281040609,
+      "err_intrinsic_debiased": 0.28783282610781996,
       "err_current_tracking": 0.11990986516563908,
       "fatigue": 0.360826819313202,
       "trust": 0.0
@@ -73,7 +73,7 @@
     "25": {
       "induced_true": 0.03464827860209162,
       "err_intrinsic_tracking": 0.33364395376310463,
-      "err_intrinsic_debiased": 0.33903149801211296,
+      "err_intrinsic_debiased": 0.4237349453771387,
       "err_current_tracking": 0.3105820451814918,
       "fatigue": 1.0,
       "trust": 0.0
@@ -81,7 +81,7 @@
     "50": {
       "induced_true": 0.06182044610991422,
       "err_intrinsic_tracking": 0.3207672987092152,
-      "err_intrinsic_debiased": 0.34760134138415094,
+      "err_intrinsic_debiased": 0.4785209893362758,
       "err_current_tracking": 0.26990371617653297,
       "fatigue": 1.0,
       "trust": 0.0
@@ -89,7 +89,7 @@
     "100": {
       "induced_true": 0.12636939203368708,
       "err_intrinsic_tracking": 0.4330646748285212,
-      "err_intrinsic_debiased": 0.6664097055998721,
+      "err_intrinsic_debiased": 0.5580234793839484,
       "err_current_tracking": 0.3383115062667228,
       "fatigue": 1.0,
       "trust": 0.0
@@ -97,7 +97,7 @@
     "200": {
       "induced_true": 0.19400856710305595,
       "err_intrinsic_tracking": 0.9244506850367262,
-      "err_intrinsic_debiased": 0.9550955354645426,
+      "err_intrinsic_debiased": 0.30512824535257765,
       "err_current_tracking": 0.800086643277729,
       "fatigue": 1.0,
       "trust": 0.0
@@ -143,7 +143,7 @@
     "25": {
       "induced_true": 0.1608563785975749,
       "err_intrinsic_tracking": 0.3806898988224707,
-      "err_intrinsic_debiased": 0.3817373335283824,
+      "err_intrinsic_debiased": 0.37037270452466375,
       "err_current_tracking": 0.31206963102568197,
       "fatigue": 0.5457238057976752,
       "trust": 0.00977235866293995
@@ -151,7 +151,7 @@
     "50": {
       "induced_true": 0.6060295088671186,
       "err_intrinsic_tracking": 0.3727594342067238,
-      "err_intrinsic_debiased": 0.3744760615257979,
+      "err_intrinsic_debiased": 0.38970690541936986,
       "err_current_tracking": 0.4573483261682945,
       "fatigue": 0.5330216576810235,
       "trust": 0.0
@@ -159,7 +159,7 @@
     "100": {
       "induced_true": 0.6278921784765823,
       "err_intrinsic_tracking": 0.36533917372021246,
-      "err_intrinsic_debiased": 0.3900816490151554,
+      "err_intrinsic_debiased": 0.4411450267942132,
       "err_current_tracking": 0.4647247991883119,
       "fatigue": 0.47871345131836873,
       "trust": 0.0
@@ -167,7 +167,7 @@
     "200": {
       "induced_true": 0.730847576258947,
       "err_intrinsic_tracking": 0.46676303603694397,
-      "err_intrinsic_debiased": 0.4627126378585706,
+      "err_intrinsic_debiased": 0.527626671375392,
       "err_current_tracking": 0.5630163264332454,
       "fatigue": 0.3542186404372092,
       "trust": 0.0
@@ -178,7 +178,7 @@
     "25": {
       "induced_true": 0.16042470263768,
       "err_intrinsic_tracking": 0.33382100675242843,
-      "err_intrinsic_debiased": 0.33925807149496834,
+      "err_intrinsic_debiased": 0.4237349453771387,
       "err_current_tracking": 0.2971608377916165,
       "fatigue": 1.0,
       "trust": 0.0
@@ -186,7 +186,7 @@
     "50": {
       "induced_true": 0.6489291914401917,
       "err_intrinsic_tracking": 0.31574321048858306,
-      "err_intrinsic_debiased": 0.345914150445265,
+      "err_intrinsic_debiased": 0.4780908242405119,
       "err_current_tracking": 0.5160527493565155,
       "fatigue": 1.0,
       "trust": 0.0
@@ -194,7 +194,7 @@
     "100": {
       "induced_true": 0.7217003926712331,
       "err_intrinsic_tracking": 0.6079801968830643,
-      "err_intrinsic_debiased": 0.7265097633447184,
+      "err_intrinsic_debiased": 0.5674654286626952,
       "err_current_tracking": 0.5090678961657611,
       "fatigue": 1.0,
       "trust": 0.0
@@ -202,7 +202,7 @@
     "200": {
       "induced_true": 0.833726932413915,
       "err_intrinsic_tracking": 0.9329050395561503,
-      "err_intrinsic_debiased": 0.9323347138412246,
+      "err_intrinsic_debiased": 0.2933219784001944,
       "err_current_tracking": 0.2927608432450385,
       "fatigue": 1.0,
       "trust": 0.0

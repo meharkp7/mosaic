@@ -21,7 +21,7 @@
               "selected_step": 7680,
               "feasible": true,
               "trust_floor_met": null,
-              "final_engagement": 1.0807453442364932,
+              "final_engagement": 1.0645434234291316,
               "final_collapsed": false,
               "test_engagement": 0.9866335105150938,
               "test_trust": 0.08893345450996835
@@ -59,7 +59,7 @@
               "selected_step": 5120,
               "feasible": true,
               "trust_floor_met": true,
-              "final_engagement": 1.0807453442364932,
+              "final_engagement": 1.0645434234291316,
               "final_collapsed": false,
               "test_engagement": 0.5667638421058655,
               "test_trust": 0.28363746844385285

@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "adv_groupwise": false,
+      "final_eng": 0.0,
+      "final_collapsed": true,
+      "selected_eng": 0.9180346028879285
+    },
+    {
+      "seed": 0,
+      "adv_groupwise": true,
+      "final_eng": 1.0723903433730204,
+      "final_collapsed": false,
+      "selected_eng": 1.0723903433730204
+    },
+    {
+      "seed": 1,
+      "adv_groupwise": false,
+      "final_eng": 0.8740884897609552,
+      "final_collapsed": false,
+      "selected_eng": 0.8740884897609552
+    },
+    {
+      "seed": 1,
+      "adv_groupwise": true,
+      "final_eng": 0.9195352733756105,
+      "final_collapsed": false,
+      "selected_eng": 0.9195352733756105
+    },
+    {
+      "seed": 2,
+      "adv_groupwise": false,
+      "final_eng": 0.9086129746089379,
+      "final_collapsed": false,
+      "selected_eng": 0.9570709001272917
+    },
+    {
+      "seed": 2,
+      "adv_groupwise": true,
+      "final_eng": 0.1395606485505899,
+      "final_collapsed": false,
+      "selected_eng": 1.1428268048912287
+    }
+  ]
+}

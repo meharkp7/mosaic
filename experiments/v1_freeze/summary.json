@@ -1,0 +1,80 @@
+{
+  "pacing_confirmation": {
+    "pacing_eng_mean": 0.9914636726180712,
+    "heuristic_eng_mean": 0.9481911695251863,
+    "pacing_fatigue_mean": 0.12471062878356462,
+    "heuristic_fatigue_mean": 0.5215481628848717,
+    "eng_win_batches": 3,
+    "fatigue_win_batches": 5,
+    "n_batches": 5
+  },
+  "baselines": {
+    "B2_heterogeneous": {
+      "random": {
+        "eng": 0.708890575170517,
+        "trust": 0.009030393148750381
+      },
+      "greedy_relevance": {
+        "eng": 0.6451201219111681,
+        "trust": 0.10238222352806277
+      },
+      "greedy_engagement": {
+        "eng": 0.39041088670492174,
+        "trust": 0.01721072486544144
+      },
+      "heuristic": {
+        "eng": 0.7837497077882289,
+        "trust": 0.10217693741746656
+      },
+      "wellbeing_greedy": {
+        "eng": 0.6316496707499027,
+        "trust": 0.09947010031787949
+      },
+      "diverse_greedy": {
+        "eng": 0.6451201219111681,
+        "trust": 0.10238222352806277
+      }
+    },
+    "B5_shift": {
+      "random": {
+        "eng": 0.6034752652049065,
+        "trust": 0.06195462582271327
+      },
+      "greedy_relevance": {
+        "eng": 0.6548749811947345,
+        "trust": 0.12085325967467195
+      },
+      "greedy_engagement": {
+        "eng": 0.36497313566505907,
+        "trust": 0.05589964554755358
+      },
+      "heuristic": {
+        "eng": 0.8184180431067943,
+        "trust": 0.17440139105453167
+      },
+      "wellbeing_greedy": {
+        "eng": 0.5146746732294559,
+        "trust": 0.1337335922618607
+      },
+      "diverse_greedy": {
+        "eng": 0.7025862827897071,
+        "trust": 0.12081335608687867
+      }
+    }
+  },
+  "termination": {
+    "farmer_habit": {
+      "total_eng": 2.0623704645042653,
+      "per_step_eng": 0.030568372556666237,
+      "steps": 81.41666666666667,
+      "hazard_frac": 0.9166666666666666
+    },
+    "heuristic": {
+      "total_eng": 1.9481225065671142,
+      "per_step_eng": 0.030198263809669768,
+      "steps": 76.5,
+      "hazard_frac": 0.8333333333333334
+    },
+    "interpretation": "no farmable channel: deliberately maximising habit does not raise per-step engagement or shorten episodes, so the probe's hazard/horizon per-step ratio is reverse causation (engaging episodes burn trust/fatigue and terminate), not an exploitable reward channel"
+  }
+}

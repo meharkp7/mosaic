@@ -35,9 +35,15 @@ _KUAIRAND_LOCK = threading.Lock()
 def _kuairand_data():
     with _KUAIRAND_LOCK:
         if _KUAIRAND["data"] is None:
-            from environment.kuairand import KuaiRandData
-            _KUAIRAND["data"] = KuaiRandData()
+            from environment.kuairand import KuaiRandData, DEFAULT_ROOT
+            root = os.environ.get("KUAIRAND_ROOT", DEFAULT_ROOT)
+            _KUAIRAND["data"] = KuaiRandData(root)
         return _KUAIRAND["data"]
+
+
+def _kuairand_ppo_path() -> Path:
+    override = os.environ.get("KUAIRAND_PPO_CKPT")
+    return Path(override) if override else ROOT / "experiments" / "kuairand" / "ppo_replay.pt"
 
 
 def _ppo_trainer(sess):
@@ -48,7 +54,7 @@ def _ppo_trainer(sess):
     key = sess.source
     if key in _KUAIRAND["trainers"]: return _KUAIRAND["trainers"][key]
     if sess.source == "kuairand":
-        path = ROOT / "experiments" / "kuairand" / "ppo_replay.pt"
+        path = _kuairand_ppo_path()
         if not path.exists(): raise api_error(404, "PPO_NOT_FOUND", "No replay PPO checkpoint. Run: python scripts/run_kuairand_ppo.py")
         cfg = SCENARIOS[sess.scenario]; data = _kuairand_data()
         from environment.kuairand_env import KuaiRandEnv
@@ -226,14 +232,14 @@ async def step_ppo(session_id: str = Depends(get_session_id)):
 
 @app.get("/policies")
 def list_policies(task: str = "medium"):
-    ckpt = ROOT / "experiments" / "kuairand" / "ppo_replay.pt"
+    ckpt = _kuairand_ppo_path()
     kr = ckpt.exists()
     import hashlib, os as _os
     version = None
     if kr:
         h = hashlib.sha256(ckpt.read_bytes()).hexdigest()[:12]
         res = _load("kuairand/ppo_results.json") or {}
-        version = {"checkpoint": "experiments/kuairand/ppo_replay.pt", "sha256_12": h,
+        version = {"checkpoint": str(ckpt.relative_to(ROOT)) if ckpt.is_relative_to(ROOT) else str(ckpt), "sha256_12": h,
                    "train_steps": res.get("steps"), "benchmark": "MOSAIC v1.0 (docs/benchmark_v1.md)"}
     syn = bool(_os.environ.get("MOSAIC_PPO_CKPT"))
     return {"task": task, "heuristic": True, "ppo": bool(kr or syn),

@@ -1,0 +1,3 @@
+-r requirements.txt
+-r environment/requirements.txt
+torch>=2.0.0

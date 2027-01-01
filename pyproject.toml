@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mosaic-bench"
+version = "1.0.0"
+description = "Multi-objective RL environment for ethical content recommendation"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "openenv-core>=0.2.0",
+    "numpy>=1.24.0",
+    "gymnasium>=0.29.0",
+    "scipy>=1.11.0",
+    "pandas>=2.0.0",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["environment*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --cov=environment --cov-report=term-missing"

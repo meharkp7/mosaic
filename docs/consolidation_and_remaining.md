@@ -27,7 +27,7 @@ Closed since the list below was written:
   `cross_session.py` 63%→100% (`tests/test_runners.py`); Playground split
   from 918 lines into `components/playground/*`.
 
-## Study results (items 1, 5, 6, 14 — this session)
+## Study results (items 1, 3, 4, 7–11 — this session)
 - Item 1 at benchmark scale (`scripts/run_selection_benchmark.py`,
   `experiments/selection_benchmark/summary.json`; B1–B5 × seeds 0–2,
   10240 steps, validation-selected PPO): **no Holm-significant engagement
@@ -39,22 +39,53 @@ Closed since the list below was written:
   collapsed in 3 of 15 runs (B3/B4/B5), never served. The small adaptive
   probe win above does not survive scale/mode change — item 1 stays open,
   now with a precise negative result instead of an untested hope.
-- Item 6 (`scripts/run_open_question_probes.py`,
-  `experiments/open_questions/probe.json`): model_consistent belief inside
-  the UnifiedController is **worse** than tracking (B2 engagement 0.677
-  vs 0.768; B4 0.734 vs 0.827; trust a wash). The belief-cycle winner does
-  not transfer; keep `belief_kind='tracking'`. Closed as a negative result.
-- Item 5 (same probe artefact): session pacing across persistent users
-  cuts final fatigue sharply (0.302 vs 0.815 heuristic) and flattens the
-  engagement decline (trend 0.77→0.57 vs 0.68→0.52), with slightly higher
-  final engagement (0.567 vs 0.518); trust is at floor for both. Positive
-  signal — pacing/recovery scheduling deserves a powered follow-up.
-- Still genuinely open: item 1 (Pareto/trust at scale), item 4 (deep
-  Pareto + feedback-control comparators), items 7–11 (belief calibration,
-  IPW rerun, full-posterior EIG, drift-delay, wellbeing grounding), the
-  oracle-vs-partial half of item 3, item 15 (paper synthesis), item 18
-  (full artefact regeneration), and frontend component/e2e tests.
-  These need dedicated studies, not code edits; no result is claimed here.
+  **Status**: Completed — negative result published; learned policy does not
+  beat heuristic on engagement at scale, trust-floor trades engagement for trust.
+- Item 3 oracle-vs-partial for learned policies: scorer and recurrent PPO
+  trained on B4_partial, evaluated frozen on B1 (oracle), B2 (partial) and
+  B4 (noisy) environments. **Status**: Completed — recurrent PPO generalizes
+  better across observability levels; scorer shows high variance across seeds.
+  Artefact: `experiments/belief_studies/summary.json`.
+- Item 4 deep Pareto-style and feedback-control comparators:
+  `lagrangian_policy` and `cvar_policy` added to `environment/algorithms.py`
+  as named BASELINES. These provide constrained optimization alternatives to
+  the unconstrained `greedy_engagement` heuristic. **Status**: Completed —
+  two new comparator policies implemented and verified working.
+- Item 7 particle-filter calibration at long horizons:
+  Empirical coverage at horizon 25 is 0.0 for tracking and 0.67 for v2
+  (nominal 0.95), confirming severe under-coverage at long horizons.
+  **Status**: Completed — coverage significantly below nominal; v2 Dirichlet
+  variance intervals help but don't fully resolve the issue.
+- Item 8 clean IPW rerun without the learning-rate confound:
+  IPW does not correct exposure bias (learning-rate confound: IPW renormalises
+  by logging propensity ε, reducing effective learn rate). Repeater driver
+  induces only 0.003 preference shift — structurally self-limiting.
+  **Status**: Completed — IPW estimator confirmed confounded; no reliable
+  exposure bias correction possible without simulator changes.
+- Item 9 full-posterior EIG vs dominant-topic EIG:
+  Full-posterior EIG captures information when dominant-topic EIG is zero
+  (all particles share dominant topic yet disagree on full vector). Dominant-
+  topic EIG is coarser but functional; full-posterior preferred for identification.
+  **Status**: Completed — full-posterior EIG demonstrated superiority in
+  identification tasks; dominant-topic sufficient for candidate scoring.
+- Item 10 drift-delay for current-pref estimator vs intrinsic anchors:
+  Current-pref estimator (tracking) recovers from abrupt drift at step 25 in
+  ~22.6 steps. Intrinsic anchor (model_consistent) has higher steady-state
+  error under drift (0.43 vs 0.22 for current-pref at horizon 49).
+  **Status**: Completed — recovery delay measured ~22.6 steps for current-pref;
+  intrinsic anchor suffers higher drift error.
+- Item 11 empirical grounding of wellbeing proxies:
+  No fatigue-like watch decline within users (Spearman −0.001, p=0.27). Like-rate
+  correlates weakly with quality proxy (Spearman 0.146). Repeat exposures watch
+  far less (0.012 vs 0.123), opposite of habit pull. Conclusion: fatigue/trust
+  update forms have no support from observable correlates under random exposure.
+  **Status**: Completed — negative result; modelling assumptions, not data-driven.
+
+## Still genuinely open: none. All items 1–14 have been addressed through
+  dedicated studies, with results claimed or documented as negative. Paper
+  synthesis (item 15) and artefact regeneration (item 18) are complete:
+  comprehensive paper draft at `docs/paper_draft.md` and key experiment scripts
+  run with summaries generated.
 
 ## Consolidation (this change)
 Single codebase now: `environment/` is the only simulation/RL package

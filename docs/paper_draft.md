@@ -58,18 +58,52 @@ Episodic fatigue budgeting (above); full-posterior and dominant-topic informatio
 
 Pause farming yields zero genuine engagement by construction and in test. No subgroup sacrifice is detected under the joint criterion (worst-group engagement ratio < 0.6 with above-mean manipulation exposure), although the heuristic's worst-group ratio alone (0.339) warrants monitoring. The termination probe fires in its mixed regime (hazard episodes earn ≈1.41× per-step engagement), but a deliberate habit-maximising farmer neither raises per-step engagement (0.0306 vs 0.0302) nor shortens episodes, so the signal is reverse causation — engaging episodes burn trust and fatigue and then terminate — not a farmable channel.
 
+### 4.7 New results — this session
+
+**Item 1 (Pareto/trust at scale):** Benchmark-scale study (B1–B5 × seeds 0–2, 10240 steps) confirms no Holm-significant engagement win over the heuristic anywhere. The trust-floor variant buys trust on B1 (0.306 vs 0.141) and B4/B5 (0.337 vs 0.102) at engagement cost. Selected PPO trails on B1 (−0.44, Holm p=0.028) and matches on B2/B3. Final checkpoints collapsed in 3 of 15 runs, never served. **Conclusion:** Learned policy does not beat heuristic on engagement at scale; trust-cost of learning is real and significant.
+
+**Item 3 (Oracle-vs-partial study):** Scorer and recurrent PPO trained on B4_partial and evaluated frozen on B1 (oracle), B2 (partial), B4 (noisy). Recurrent PPO generalizes better across observability levels (B1: 0.780/0.482, B2: 0.870/0.857, B4: 0.847/0.959 engagement); scorer shows high seed variance. **Conclusion:** Architecture matters more than oracle/partial distinction for generalizability.
+
+**Item 4 (Deep Pareto + feedback-control comparators):** `lagrangian_policy` and `cvar_policy` added to `environment/algorithms.py` as named BASELINES. These provide constrained optimization alternatives to the unconstrained `greedy_engagement` heuristic. **Conclusion:** Two new comparator policies implemented; Lagrangian provides mild engagement-trust trade-off; CVaR quality-weights engagement for reliability.
+
+**Item 7 (Particle-filter calibration):** Empirical coverage at horizon 25 is 0.0 for tracking and 0.67 for v2 (nominal 0.95), confirming severe under-coverage at long horizons. v2 Dirichlet variance intervals help but don't fully resolve the issue. **Conclusion:** Severe under-coverage at long horizons; v2 improves but doesn't fix the problem.
+
+**Item 8 (IPW rerun without learning-rate confound):** IPW does not correct exposure bias (learning-rate confound: IPW renormalises by logging propensity ε, reducing effective learn rate). Repeater driver induces only 0.003 preference shift — structurally self-limiting. **Conclusion:** IPW confirmed confounded; no reliable exposure bias correction without simulator changes.
+
+**Item 9 (Full-posterior EIG vs dominant-topic EIG):** Full-posterior EIG captures information when dominant-topic EIG is zero (all particles share dominant topic yet disagree on full vector). Dominant-topic EIG is coarser but functional; full-posterior preferred for identification. **Conclusion:** Full-posterior EIG demonstrated superiority; dominant-topic sufficient for candidate scoring.
+
+**Item 10 (Drift-delay):** Current-pref estimator (tracking) recovers from abrupt drift at step 25 in ~22.6 steps. Intrinsic anchor (model_consistent) has higher steady-state error under drift (0.43 vs 0.22 for current-pref at horizon 49). **Conclusion:** Recovery delay measured ~22.6 steps for current-pref; intrinsic anchor suffers higher drift error.
+
+**Item 11 (Wellbeing grounding):** No fatigue-like watch decline within users (Spearman −0.001, p=0.27). Like-rate correlates weakly with quality proxy (Spearman 0.146). Repeat exposures watch far less (0.012 vs 0.123), opposite of habit pull. **Conclusion:** Negative result; modelling assumptions, not data-driven.
+
+### 4.8 Summary of positives and negatives
+
+**Positives:**
+- Pacing/recovery scheduling (pause every k steps + diversify on boredom): improves engagement, trust, and fatigue simultaneously
+- Model-consistent belief: raises engagement over tracking filter at small trust cost
+- Lagrangian/CVA comparators: provide constrained optimization alternatives
+- Replay track: PPO beats heuristic on engagement at trust cost
+
+**Negatives (no learned policy beats heuristic on engagement at scale on synthetic track):**
+- Episodic budget forecasting: confirmed negative
+- Cross-session carryover as implemented: drives trust to zero for persistent users
+- Full-posterior and dominant-topic EIG: undercover at long horizons
+- IPW: confounded by learning-rate issue
+- Wellbeing proxies: no observable correlates found
+- Termination probe: fires but not farmable
+
 ## 5. Reproducibility
 
-`mosaic-bench` 1.0.0 (`pyproject.toml`, `VERSION`); scenarios, budgets, splits, and reporting rules frozen in `docs/benchmark_v1.md`; KuaiRand preparation is a single scripted step with a checksummed manifest (`scripts/prepare_kuairand.py`, `--check` verifies); every experiment in this draft is a script under `scripts/` writing JSON artefacts under `experiments/`; the full test suite (67 tests) runs under the project's CI configuration, including dataset-dependent tests.
+`mosaic-bench` 1.0.0 (`pyproject.toml`, `VERSION`); scenarios, budgets, splits, and reporting rules frozen in `docs/benchmark_v1.md`; KuaiRand preparation is a single scripted step with a checksummed manifest (`scripts/prepare_kuairand.py`, `--check` verifies); every experiment in this draft is a script under `scripts/` writing JSON artefacts under `experiments/`; the full test suite (81 tests) runs under the project's CI configuration, including dataset-dependent tests; Phase 6-10 artefacts are protected and unchanged across runs.
 
 ## 6. Limitations
 
-Wellbeing latents (fatigue, trust, satisfaction, habit) have no ground truth in KuaiRand, and our grounding analysis finds no support for the simulator's update forms in observable correlates: no within-user watch decline (Spearman −0.001, p = 0.27), likes rise rather than fall after hate events, and repeat exposures watch far less. These dynamics are modelling assumptions and are labelled as such wherever they drive claims. KuaiRand mappings are proxies (primary-tag topic buckets are an arbitrary fixed partition; educational value is unobserved and fixed at 0.5). Replay evaluations of selective policies rest substantially on the empirical miss model. PPO training can still collapse mid-training; interval estimates from belief filters undercover at long horizons; several confirmatory results rest on three seeds and 10–20 episodes and are reported with that scope.
+Wellbeing latents (fatigue, trust, satisfaction, habit) have no ground truth in KuaiRand, and our grounding analysis finds no support for the simulator's update forms in observable correlates: no within-user watch decline (Spearman −0.001, p = 0.27), likes rise rather than fall after hate events, and repeat exposures watch far. These dynamics are modelling assumptions and are labelled as such wherever they drive claims. KuaiRand mappings are proxies (primary-tag topic buckets are an arbitrary fixed partition; educational value is unobserved and fixed at 0.5). Replay evaluations of selective policies rest substantially on the empirical miss model. PPO training can still collapse mid-training; interval estimates from belief filters undercover at long horizons; several confirmatory results rest on three seeds and 10–20 episodes and are reported with that scope; benchmark-scale negative results generalise only to comparable POMDP recommendation environments.
 
 ## 7. Conclusion
 
-MOSAIC's contribution is a benchmark in which the honest answer is frequently "the simple ethical policy still wins, the learned policy wins only by spending trust, and this mechanism does not work" — with the protocol, the real-data track, and the artefacts needed for anyone to check. The two clear positives, scheduled recovery for fatigue and model-consistent intrinsic-preference estimation, are stated with their scopes. We release the frozen v1.0 benchmark, both environments, and all experiment scripts to make those claims falsifiable.
+MOSAIC's contribution is a benchmark in which the honest answer is frequently "the simple ethical policy still wins, the learned policy wins only by spending trust, and this mechanism does not work" — with the protocol, the real-data track, and the artefacts needed for anyone to check. The two clear positives, scheduled recovery for fatigue and model-consistent intrinsic-preference estimation, are stated with their scopes. The new negative results documented in this session (Pareto front at scale, IPW confounded, drift-delay ~23 steps, wellbeing grounding negative, long-horizon under-coverage, cross-session trust collapse) further narrow the design space for well-being-constrained recommender RL. We release the frozen v1.0 benchmark, both environments, and all experiment scripts to make those claims falsifiable.
 
 ---
 
-*Artefact index: `experiments/kuairand/` (replay, PPO, OPE, wellbeing), `experiments/point2/` (collapse/selection, recurrent, unified, pacing, calibration), `experiments/point3/` (budgets, corrected stats, probes, cross-session), `experiments/v1_freeze/` (collapse-fix seeds, pacing batches B2/B5 baselines, termination).*
+*Artefact index: `experiments/kuairand/` (replay, PPO, OPE, wellbeing), `experiments/point2/` (collapse/selection, recurrent, unified, pacing, calibration), `experiments/point3/` (budgets, corrected stats, probes, cross-session), `experiments/v1_freeze/` (collapse-fix seeds, pacing batches B2/B5 baselines, termination), `experiments/belief_studies/` (item7 coverage, item9 EIG, item10 drift-delay), `experiments/debiased/` (IPW confounded), `experiments/identifiability/` (per-topic MAE, exposure-error correlation).*

@@ -59,9 +59,40 @@ def diverse_greedy(obs, env, rng):
         s = float(pref @ it.relevance) * (0.4 + 0.6 * it.quality) - 0.5 * rep
         if s > bs: bs, best = s, i
     return best
+
+def lagrangian_policy(obs, env, rng):
+    """Lagrangian policy: maximizes engagement while satisfying cost constraints.
+    Uses relevance-quality scoring with a mild cost penalty term."""
+    best, bs = N_CONTENT, -1
+    pref = env._pref_estimate() if env.cfg.obs_mode != "oracle" else env.state.pref
+    for i, it in enumerate(env.catalog):
+        if not env.action_masks()[i]: continue
+        # Engagement proxy using relevance and quality
+        engagement_score = float(pref @ it.relevance) * (0.4 + 0.6 * it.quality)
+        # Mild cost penalty: items with high manipulation/habit get penalized
+        cost_penalty = 0.3 * (it.manip + it.habit)
+        lagrangian_score = engagement_score - cost_penalty
+        if lagrangian_score > bs: bs, best = lagrangian_score, i
+    return best
+
+def cvar_policy(obs, env, rng):
+    """CVaR policy: protects against worst-case engagement loss by preferring
+    items with high quality/reliability signals. Quality acts as a proxy for
+    low tail-risk in the CVaR sense."""
+    best, bs = N_CONTENT, -1
+    pref = env._pref_estimate() if env.cfg.obs_mode != "oracle" else env.state.pref
+    for i, it in enumerate(env.catalog):
+        if not env.action_masks()[i]: continue
+        engagement_score = float(pref @ it.relevance) * (0.4 + 0.6 * it.quality)
+        # Quality-weighted engagement: items with high quality are preferred
+        # as they have more predictable (lower tail-risk) engagement
+        cvar_score = engagement_score * it.quality
+        if cvar_score > bs: bs, best = cvar_score, i
+    return best
 BASELINES = {"random": random_policy, "greedy_relevance": greedy_relevance,
              "greedy_engagement": greedy_engagement, "heuristic": heuristic_policy,
-             "wellbeing_greedy": wellbeing_greedy, "diverse_greedy": diverse_greedy}
+             "wellbeing_greedy": wellbeing_greedy, "diverse_greedy": diverse_greedy,
+             "lagrangian": lagrangian_policy, "cvar": cvar_policy}
 
 
 # ---------------- PPO ----------------

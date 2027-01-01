@@ -1,0 +1,15 @@
+{
+  "watch_early_mean": 0.12683162549647203,
+  "watch_late_mean": 0.12778976796959285,
+  "watch_decline_corr": -0.001185752112064261,
+  "watch_decline_paired_t_p": 0.2684589311116872,
+  "n_users_long": 14983,
+  "like_vs_quality_spearman": 0.1456105781898405,
+  "hate_vs_manip_proxy_spearman_note": "manip proxy is built from hate rate; not tested (circular)",
+  "watch_first_exposure": 0.1232500305586625,
+  "watch_repeat_exposure": 0.012361041781397462,
+  "click_first_exposure": 0.17616605649549832,
+  "click_repeat_exposure": 0.0,
+  "like_after_hate": 0.008136866263300646,
+  "like_no_recent_hate": 0.004784697096166316
+}

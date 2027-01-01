@@ -1,0 +1,116 @@
+{
+  "steps": 24000,
+  "results": {
+    "heuristic": {
+      "n": 20,
+      "genuine_engagement_mean": 1.1916911869288014,
+      "satisfaction_mean": 1.051037618657574,
+      "trust_final_mean": 0.1368090519364085,
+      "cost_mean": [
+        3.5758155699819327,
+        0.3005765825510025,
+        0.0,
+        0.8681978793116286
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worst_group_engagement": 1.195871623765145,
+      "cvar_cost": [
+        8.497037678956985,
+        0.3005765825510025,
+        0.0,
+        1.6350005621789023
+      ],
+      "split": "test",
+      "replay_after": 20220501,
+      "source_counts": {
+        "replay": 16,
+        "empirical": 234,
+        "meta": 152,
+        "empirical_exhausted": 186
+      },
+      "replay_frac_of_recommends": 0.064,
+      "eligible_users": 3530,
+      "pool_users_total": 5486,
+      "min_replayable": 12
+    },
+    "greedy_relevance": {
+      "n": 20,
+      "genuine_engagement_mean": 1.0991758212425338,
+      "satisfaction_mean": 1.0048429468646645,
+      "trust_final_mean": 0.049831325803080626,
+      "cost_mean": [
+        8.656550162285566,
+        0.19092845320701599,
+        0.0,
+        0.9280233413330279
+      ],
+      "violation_rate": [
+        0.25,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worst_group_engagement": 0.8878375640405076,
+      "cvar_cost": [
+        13.545700808987021,
+        0.19092845320701599,
+        0.0,
+        1.3852126009296626
+      ],
+      "split": "test",
+      "replay_after": 20220501,
+      "source_counts": {
+        "replay": 16,
+        "empirical": 260,
+        "meta": 0,
+        "empirical_exhausted": 225
+      },
+      "replay_frac_of_recommends": 0.057971014492753624,
+      "eligible_users": 3530,
+      "pool_users_total": 5486,
+      "min_replayable": 12
+    },
+    "ppo_replay": {
+      "n": 20,
+      "genuine_engagement_mean": 1.5294771714601665,
+      "satisfaction_mean": 1.4673247404396534,
+      "trust_final_mean": 0.08400775258192436,
+      "cost_mean": [
+        9.069593093916774,
+        0.0816783607006073,
+        0.0,
+        0.8596839360776357
+      ],
+      "violation_rate": [
+        0.3,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worst_group_engagement": 1.586937751621008,
+      "cvar_cost": [
+        15.257397705689073,
+        0.0816783607006073,
+        0.0,
+        1.3087342975195497
+      ],
+      "split": "test",
+      "replay_after": 20220501,
+      "source_counts": {
+        "replay": 30,
+        "empirical": 247,
+        "meta": 0,
+        "empirical_exhausted": 198
+      },
+      "replay_frac_of_recommends": 0.10830324909747292,
+      "eligible_users": 3530,
+      "pool_users_total": 5486,
+      "min_replayable": 12
+    }
+  }
+}

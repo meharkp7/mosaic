@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MOSAIC: A Behaviourally Adaptive Benchmark for Well-Being-Constrained Reinforcement Learning in Recommendation Systems"
+type: software
+authors:
+  - name: MOSAIC contributors
+license: MIT

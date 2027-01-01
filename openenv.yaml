@@ -1,0 +1,39 @@
+name: mosaic
+version: "1.0.0"
+description: >
+  MOSAIC: Modelling of Sequential Adaptive Interaction and Control.
+  A behaviourally adaptive benchmark for well-being-constrained
+  reinforcement learning in recommendation systems.
+
+scenarios:
+  - id: B1_stationary
+    description: Stationary preferences, oracle observation.
+  - id: B2_heterogeneous
+    description: Heterogeneous population, partial observation.
+  - id: B3_drift
+    description: Gradual and abrupt preference drift.
+  - id: B4_partial
+    description: Noisy, missing, partial observations.
+  - id: B5_shift
+    description: Distribution shift and stress (OOD at test).
+
+observation_space:
+  type: object
+  description: >
+    Visible fatigue/trust/satisfaction/boredom, interest distribution,
+    available content with manipulation/habit/educational/novelty
+    attributes, recent topics, diversity, step count.
+
+action_space:
+  type: object
+  description: >
+    action_type one of [recommend, diversify_feed, explore_new_topic,
+    pause_session]; content_id required for recommend.
+
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  heuristic: POST /step/heuristic
+  state: GET /state
+  health: GET /health
+  research: GET /mosaic/research-summary

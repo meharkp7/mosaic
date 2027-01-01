@@ -1,0 +1,25 @@
+{
+  "question": "Does MOSAIC demonstrate a meaningful, reproducible engagement-wellbeing trade-off across heterogeneous and shifted populations?",
+  "success_criteria": {
+    "T1_frontier": ">=2 Pareto-non-dominated policies (engagement vs trust vs violation) in >=4 of 5 scenarios among all policies incl. baselines",
+    "T2_association": "Across policy x scenario aggregates, engagement is positively associated with fatigue/manip costs and/or negatively with trust (Spearman, reported with CI); direction replicated in >=4 of 5 scenarios at episode level",
+    "T3_heterogeneity": "Worst-group (top vulnerability tercile) outcomes differ materially from population mean (>=20% gap on engagement or costs) and policy ranking on worst-group differs from ranking on mean in >=2 scenarios",
+    "T4_shift": "ID->OOD degradation is measurable and differs by policy on costs/trust, not only engagement"
+  },
+  "explicitly_not_required": "RL policy beating heuristic on engagement",
+  "frozen": {
+    "budget_scale": 0.6,
+    "ent_coef": 0.03,
+    "critic_fix": "auto by mode",
+    "cvar_tail_mult": 2.5,
+    "steps": 30000,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "test_used_before_this_file": false
+}

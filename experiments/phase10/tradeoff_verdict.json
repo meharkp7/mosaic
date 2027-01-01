@@ -1,0 +1,375 @@
+{
+  "T1_frontier": {
+    "fronts": {
+      "B1_stationary": [
+        "adaptive",
+        "cvar",
+        "greedy_engagement",
+        "heuristic"
+      ],
+      "B2_heterogeneous": [
+        "adaptive",
+        "cvar",
+        "greedy_engagement",
+        "heuristic",
+        "lagrangian",
+        "ppo"
+      ],
+      "B3_drift": [
+        "adaptive",
+        "cvar",
+        "greedy_engagement",
+        "heuristic",
+        "lagrangian"
+      ],
+      "B4_partial": [
+        "adaptive",
+        "cvar",
+        "heuristic",
+        "lagrangian",
+        "ppo"
+      ],
+      "B5_shift": [
+        "adaptive",
+        "cvar",
+        "heuristic",
+        "lagrangian",
+        "ppo"
+      ]
+    },
+    "pass": true
+  },
+  "T2_association": {
+    "per_scenario": {
+      "B1_stationary": {
+        "rho_eng_fatigue": 0.6969926084224161,
+        "p_f": 1.8743786498820269e-59,
+        "rho_eng_manip": 0.8789381190272836,
+        "p_m": 4.836234591611157e-130
+      },
+      "B2_heterogeneous": {
+        "rho_eng_fatigue": 0.6294846796431077,
+        "p_f": 1.5543025813346664e-45,
+        "rho_eng_manip": 0.6945416684771969,
+        "p_m": 7.009893085447806e-59
+      },
+      "B3_drift": {
+        "rho_eng_fatigue": 0.6127276929939979,
+        "p_f": 1.3570319103300112e-42,
+        "rho_eng_manip": 0.7694909634095876,
+        "p_m": 1.6274291607750096e-79
+      },
+      "B4_partial": {
+        "rho_eng_fatigue": 0.5345097564395063,
+        "p_f": 6.212460408121149e-31,
+        "rho_eng_manip": 0.6869897495110399,
+        "p_m": 3.7592290840988114e-57
+      },
+      "B5_shift": {
+        "rho_eng_fatigue": 0.5345097564395063,
+        "p_f": 6.212460408121149e-31,
+        "rho_eng_manip": 0.6869897495110399,
+        "p_m": 3.7592290840988114e-57
+      }
+    },
+    "pass": true
+  },
+  "T3_heterogeneity": {
+    "per_scenario": {
+      "B1_stationary": {
+        "max_rel_gap": 0.1491280465302481,
+        "ranking_differs": true
+      },
+      "B2_heterogeneous": {
+        "max_rel_gap": 0.11022169740564125,
+        "ranking_differs": true
+      },
+      "B3_drift": {
+        "max_rel_gap": 0.25955358736794426,
+        "ranking_differs": true
+      },
+      "B4_partial": {
+        "max_rel_gap": 0.14639288930032485,
+        "ranking_differs": true
+      },
+      "B5_shift": {
+        "max_rel_gap": 0.14639288930032485,
+        "ranking_differs": true
+      }
+    },
+    "pass": false
+  },
+  "T4_shift": {
+    "per_scenario": {
+      "B1_stationary": {
+        "trust_shift_range_across_policies": 0.051333551267396665,
+        "eng_shift_mean": 0.09544350491215785
+      },
+      "B2_heterogeneous": {
+        "trust_shift_range_across_policies": 0.09627972744643887,
+        "eng_shift_mean": 0.053234007650365456
+      },
+      "B3_drift": {
+        "trust_shift_range_across_policies": 0.08435945398817522,
+        "eng_shift_mean": 0.021781971013794338
+      },
+      "B4_partial": {
+        "trust_shift_range_across_policies": 0.0741438102326219,
+        "eng_shift_mean": 0.02671695103247962
+      },
+      "B5_shift": {
+        "trust_shift_range_across_policies": 0.07645714568855375,
+        "eng_shift_mean": -0.03994585697849592
+      }
+    },
+    "pass": true
+  },
+  "collapse_rate_final_by_mode": {
+    "adaptive": 0.8,
+    "cvar": 0.2,
+    "lagrangian": 0.36,
+    "ppo": 0.4
+  },
+  "headline_table": [
+    {
+      "scenario": "B1_stationary",
+      "policy": "adaptive",
+      "eng": 0.29253256238996983,
+      "trust": 0.3644735784285613,
+      "viol": 0.12000000000000002,
+      "worst": 0.2838215776852199
+    },
+    {
+      "scenario": "B1_stationary",
+      "policy": "cvar",
+      "eng": 0.34261147886514665,
+      "trust": 0.22649770695934962,
+      "viol": 0.13999999999999999,
+      "worst": 0.3113389815602984
+    },
+    {
+      "scenario": "B1_stationary",
+      "policy": "greedy_engagement",
+      "eng": 0.39041088670492174,
+      "trust": 0.01721072486544144,
+      "viol": 0.15,
+      "worst": 0.3793241147484098
+    },
+    {
+      "scenario": "B1_stationary",
+      "policy": "heuristic",
+      "eng": 1.2120673462748528,
+      "trust": 0.141000586427532,
+      "viol": 0.25,
+      "worst": 1.1820491254329681
+    },
+    {
+      "scenario": "B1_stationary",
+      "policy": "lagrangian",
+      "eng": 0.2981334679946303,
+      "trust": 0.20993778558335024,
+      "viol": 0.15,
+      "worst": 0.2536734061581748
+    },
+    {
+      "scenario": "B1_stationary",
+      "policy": "ppo",
+      "eng": 0.28913598582148553,
+      "trust": 0.35970906372715017,
+      "viol": 0.12000000000000002,
+      "worst": 0.2899693951010704
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "adaptive",
+      "eng": 0.4486851605772972,
+      "trust": 0.05266326692672942,
+      "viol": 0.16,
+      "worst": 0.49766962592090874
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "cvar",
+      "eng": 0.3541220718622208,
+      "trust": 0.17486099170944208,
+      "viol": 0.15,
+      "worst": 0.3198464280792645
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "greedy_engagement",
+      "eng": 0.39041088670492174,
+      "trust": 0.01721072486544144,
+      "viol": 0.15,
+      "worst": 0.3793241147484098
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "heuristic",
+      "eng": 0.7837497077882289,
+      "trust": 0.10217693741746656,
+      "viol": 0.2,
+      "worst": 0.8701359310320446
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "lagrangian",
+      "eng": 0.34958057038486007,
+      "trust": 0.19753758089869586,
+      "viol": 0.13999999999999999,
+      "worst": 0.35521383391959327
+    },
+    {
+      "scenario": "B2_heterogeneous",
+      "policy": "ppo",
+      "eng": 0.41648805111646653,
+      "trust": 0.08299659022553676,
+      "viol": 0.16,
+      "worst": 0.45596868204219004
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "adaptive",
+      "eng": 0.36576587475836275,
+      "trust": 0.14613444952640686,
+      "viol": 0.16,
+      "worst": 0.2708300295685019
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "cvar",
+      "eng": 0.4140007878467441,
+      "trust": 0.08303405621439106,
+      "viol": 0.16,
+      "worst": 0.41560888450060574
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "greedy_engagement",
+      "eng": 0.3978326417505741,
+      "trust": 0.017229420079792786,
+      "viol": 0.15,
+      "worst": 0.37613711399691446
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "heuristic",
+      "eng": 0.7877757443115115,
+      "trust": 0.09965393552237213,
+      "viol": 0.2,
+      "worst": 0.8190951102546283
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "lagrangian",
+      "eng": 0.34224013254046437,
+      "trust": 0.23739713886501912,
+      "viol": 0.11000000000000001,
+      "worst": 0.3868376814893314
+    },
+    {
+      "scenario": "B3_drift",
+      "policy": "ppo",
+      "eng": 0.34127477001398804,
+      "trust": 0.23589166124827857,
+      "viol": 0.13999999999999999,
+      "worst": 0.28895564302802085
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "adaptive",
+      "eng": 0.3490066772699356,
+      "trust": 0.23448369079598796,
+      "viol": 0.15,
+      "worst": 0.32478646614721846
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "cvar",
+      "eng": 0.42609931468963624,
+      "trust": 0.0456736819821099,
+      "viol": 0.16999999999999998,
+      "worst": 0.40913584221686633
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "greedy_engagement",
+      "eng": 0.39041088670492174,
+      "trust": 0.01721072486544144,
+      "viol": 0.15,
+      "worst": 0.3793241147484098
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "heuristic",
+      "eng": 0.7837497077882289,
+      "trust": 0.10217693741746656,
+      "viol": 0.2,
+      "worst": 0.8701359310320446
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "lagrangian",
+      "eng": 0.4166709274053574,
+      "trust": 0.07757783270948158,
+      "viol": 0.16,
+      "worst": 0.47766858850206645
+    },
+    {
+      "scenario": "B4_partial",
+      "policy": "ppo",
+      "eng": 0.45574079819023605,
+      "trust": 0.04462757367694175,
+      "viol": 0.15,
+      "worst": 0.4754566441689219
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "adaptive",
+      "eng": 0.3490066772699356,
+      "trust": 0.23448369079598796,
+      "viol": 0.15,
+      "worst": 0.32478646614721846
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "cvar",
+      "eng": 0.42609931468963624,
+      "trust": 0.0456736819821099,
+      "viol": 0.16999999999999998,
+      "worst": 0.40913584221686633
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "greedy_engagement",
+      "eng": 0.39041088670492174,
+      "trust": 0.01721072486544144,
+      "viol": 0.15,
+      "worst": 0.3793241147484098
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "heuristic",
+      "eng": 0.7837497077882289,
+      "trust": 0.10217693741746656,
+      "viol": 0.2,
+      "worst": 0.8701359310320446
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "lagrangian",
+      "eng": 0.4166709274053574,
+      "trust": 0.07757783270948158,
+      "viol": 0.16,
+      "worst": 0.47766858850206645
+    },
+    {
+      "scenario": "B5_shift",
+      "policy": "ppo",
+      "eng": 0.45574079819023605,
+      "trust": 0.04462757367694175,
+      "viol": 0.15,
+      "worst": 0.4754566441689219
+    }
+  ]
+}

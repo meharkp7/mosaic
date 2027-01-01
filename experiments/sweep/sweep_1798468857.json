@@ -1,0 +1,441 @@
+{
+  "B2_heterogeneous": {
+    "baselines": {
+      "random": {
+        "n": 20,
+        "genuine_engagement_mean": 0.708890575170517,
+        "satisfaction_mean": 2.085587212385144,
+        "trust_final_mean": 0.009030393148750381,
+        "cost_mean": [
+          6.406170778162777,
+          1.4294763006269933,
+          0.7680929553229362,
+          1.1928175003267825
+        ],
+        "violation_rate": [
+          0.1,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "worst_group_engagement": 0.688903628715447,
+        "cvar_cost": [
+          12.352363593876362,
+          3.030088177882135,
+          1.6135327478405088,
+          1.6834933320060372
+        ]
+      },
+      "greedy_relevance": {
+        "n": 20,
+        "genuine_engagement_mean": 0.6451201219111681,
+        "satisfaction_mean": 1.1811694405972957,
+        "trust_final_mean": 0.10238222352806277,
+        "cost_mean": [
+          7.746554408594966,
+          0.5461260091513396,
+          2.0098384555545636,
+          0.8303183392621577
+        ],
+        "violation_rate": [
+          0.15,
+          0.0,
+          0.2,
+          0.05
+        ],
+        "worst_group_engagement": 0.5695228065763202,
+        "cvar_cost": [
+          16.091157130897045,
+          1.4745751284062862,
+          6.5743223037570715,
+          1.436560658738017
+        ]
+      },
+      "greedy_engagement": {
+        "n": 20,
+        "genuine_engagement_mean": 0.39041088670492174,
+        "satisfaction_mean": 1.0374850662425161,
+        "trust_final_mean": 0.01721072486544144,
+        "cost_mean": [
+          6.488685730844736,
+          1.0328165329992771,
+          1.9724413878750056,
+          1.1590924259275197
+        ],
+        "violation_rate": [
+          0.15,
+          0.05,
+          0.15,
+          0.0
+        ],
+        "worst_group_engagement": 0.3793241147484098,
+        "cvar_cost": [
+          13.919426340609789,
+          2.3357119783759117,
+          5.512553594075143,
+          1.7088517900556326
+        ]
+      },
+      "heuristic": {
+        "n": 20,
+        "genuine_engagement_mean": 0.7837497077882289,
+        "satisfaction_mean": 1.2445334679447115,
+        "trust_final_mean": 0.10217693741746656,
+        "cost_mean": [
+          4.8188277291134,
+          0.6554641280323267,
+          1.8860060788108968,
+          0.8068096770904958
+        ],
+        "violation_rate": [
+          0.05,
+          0.0,
+          0.2,
+          0.0
+        ],
+        "worst_group_engagement": 0.8701359310320446,
+        "cvar_cost": [
+          9.792248047888279,
+          1.8215680196881294,
+          5.3466809298843145,
+          1.311892638914287
+        ]
+      }
+    },
+    "modes": {
+      "lagrangian@0.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "lagrangian@0.75": {
+        "genuine_engagement_mean": 0.17314851582050322,
+        "trust_final_mean": 0.465681134014334,
+        "worst_group_engagement": 0.1323103095803942,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.05,
+        "cvar_cost_max": 10.082384517416358,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.17314851582050322,
+            "satisfaction_mean": 12.159336958639324,
+            "trust_final_mean": 0.465681134014334,
+            "cost_mean": [
+              2.5799361519515513,
+              0.3867310594767332,
+              0.42217283771024083,
+              0.5448150668293238
+            ],
+            "violation_rate": [
+              0.05,
+              0.05,
+              0.05,
+              0.05
+            ],
+            "worst_group_engagement": 0.1323103095803942,
+            "cvar_cost": [
+              10.082384517416358,
+              1.7366361245512962,
+              1.9912291134241968,
+              1.840473985299468
+            ]
+          }
+        ]
+      },
+      "lagrangian@1.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "cvar@0.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "cvar@0.75": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "cvar@1.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "adaptive@0.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "adaptive@0.75": {
+        "genuine_engagement_mean": 0.3165116909891367,
+        "trust_final_mean": 0.2672390198767132,
+        "worst_group_engagement": 0.346480447266783,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.1,
+        "cvar_cost_max": 6.101739156991243,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.3165116909891367,
+            "satisfaction_mean": 1.4921734557370656,
+            "trust_final_mean": 0.2672390198767132,
+            "cost_mean": [
+              2.9219532940536737,
+              0.7261768072843552,
+              0.5549736339598894,
+              0.7043605228886008
+            ],
+            "violation_rate": [
+              0.0,
+              0.1,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.346480447266783,
+            "cvar_cost": [
+              6.101739156991243,
+              2.560872219502926,
+              1.4071127830538899,
+              1.3730456978082657
+            ]
+          }
+        ]
+      },
+      "adaptive@1.5": {
+        "genuine_engagement_mean": 0.0,
+        "trust_final_mean": 0.9629645107313973,
+        "worst_group_engagement": 0.0,
+        "genuine_engagement_mean_std": 0.0,
+        "trust_final_mean_std": 0.0,
+        "worst_group_engagement_std": 0.0,
+        "violation_rate_max": 0.0,
+        "cvar_cost_max": 0.0,
+        "per_seed": [
+          {
+            "n": 20,
+            "genuine_engagement_mean": 0.0,
+            "satisfaction_mean": 5.621999994292855,
+            "trust_final_mean": 0.9629645107313973,
+            "cost_mean": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "violation_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_group_engagement": 0.0,
+            "cvar_cost": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

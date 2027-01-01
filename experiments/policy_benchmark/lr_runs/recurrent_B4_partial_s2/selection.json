@@ -1,0 +1,139 @@
+{
+  "scenario": "B4_partial",
+  "selection": {
+    "selected_step": 50000,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 1.0737857963889836,
+      "trust": 0.06775424938175109,
+      "worst_group": 0.81200003943273,
+      "cost_mean": [
+        8.659257284924388,
+        1.1876812697853893,
+        0.43339266292605316,
+        1.1680258794222027
+      ],
+      "violation_rate": [
+        0.15,
+        0.05,
+        0.0,
+        0.05
+      ],
+      "recommend_frac": 0.9841772151898734,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.17063207030296326,
+      "trust": 0.930533834367918,
+      "worst_group": 0.21363583420004165,
+      "cost_mean": [
+        0.17008119383826853,
+        0.11453742925077677,
+        0.01147358249872923,
+        0.09337568935006857
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.04457652303120357,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 40000,
+      "genuine_engagement": 1.0965264454483985,
+      "trust": 0.07083772417799392,
+      "worst_group": 0.95894741160529,
+      "cost_mean": [
+        8.717712127044797,
+        1.1382384928874671,
+        0.44987445005972404,
+        1.1417084990534931
+      ],
+      "violation_rate": [
+        0.2,
+        0.05,
+        0.0,
+        0.05
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 50000,
+      "genuine_engagement": 1.2453946620225906,
+      "trust": 0.04994007430527663,
+      "worst_group": 0.945568381675652,
+      "cost_mean": [
+        9.526668076775968,
+        1.577625298779458,
+        0.5085886718443362,
+        1.2145047237630933
+      ],
+      "violation_rate": [
+        0.2,
+        0.1,
+        0.0,
+        0.05
+      ],
+      "recommend_frac": 0.9940476190476191,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final": {
+    "step": 50000,
+    "engagement": 1.2453946620225906,
+    "trust": 0.04994007430527663,
+    "collapsed": false
+  },
+  "best_validation": {
+    "step": 50000,
+    "engagement": 1.2453946620225906,
+    "trust": 0.04994007430527663,
+    "collapsed": false
+  },
+  "collapse_rate_checkpoints": 0.2,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ]
+}

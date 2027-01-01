@@ -1,0 +1,917 @@
+{
+  "scenario": "B2_heterogeneous",
+  "mode": "adaptive",
+  "seed": 0,
+  "final_collapsed": true,
+  "best_val_eng": 0.712670081295073,
+  "records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.712670081295073,
+      "trust": 0.06717971575202478,
+      "worst_group": 0.2892395540007523,
+      "cost_mean": [
+        9.167593986913563,
+        1.258403817936778,
+        2.4308379129855893,
+        1.2599632090888917
+      ],
+      "violation_rate": [
+        0.25,
+        0.1,
+        0.3,
+        0.05
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 0.4029021294787526,
+      "trust": 0.0820485409661254,
+      "worst_group": 0.3293193812881197,
+      "cost_mean": [
+        9.29771831445396,
+        0.8349226098507643,
+        2.6943463440984488,
+        1.2769769286271184
+      ],
+      "violation_rate": [
+        0.25,
+        0.05,
+        0.4,
+        0.05
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "test": {
+    "final": {
+      "id_test": {
+        "summary": {
+          "n": 20,
+          "genuine_engagement_mean": 0.0,
+          "satisfaction_mean": 5.621999994292855,
+          "trust_final_mean": 0.9629645107313973,
+          "cost_mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "violation_rate": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst_group_engagement": 0.0,
+          "cvar_cost": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "episodes": [
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 25.036725521087646,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.1273848740916726
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 26.807149708271027,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.4451195865381616
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 36.8503543138504,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.3418222806673318
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 47.56834799051285,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.6601826926372738
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 44.6186900138855,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.5913790237150515
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 3.9000000059604645,
+            "trust": 7.922371089458466,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.17624266765132496
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 4.439999997615814,
+            "trust": 9.8848015666008,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.42798189395149383
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 24.17779928445816,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.3333819176374959
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.879999995231628,
+            "trust": 18.646248042583466,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.45651527332631425
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 21.76902085542679,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.3992993575053795
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 47.02158463001251,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.1957346818825363
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 24.048744320869446,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.18262843715644067
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 2.939999997615814,
+            "trust": 5.530615568161011,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.45333971668641826
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 46.51329809427261,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.24719112814773186
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 25.831345200538635,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.3526335489623674
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.280000001192093,
+            "trust": 13.151472568511963,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.4025299810699273
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 34.23303461074829,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.24036761576986612
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 47.53369498252869,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.7238716578198083
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 46.27427577972412,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.5754971379618932
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 46.77749490737915,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.39978354395692633
+          }
+        ]
+      },
+      "ood_test": {
+        "summary": {
+          "n": 20,
+          "genuine_engagement_mean": 0.0,
+          "satisfaction_mean": 5.801999993249774,
+          "trust_final_mean": 0.9662440549361971,
+          "cost_mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "violation_rate": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "worst_group_engagement": 0.0,
+          "cvar_cost": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "episodes": [
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 47.51845359802246,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.12727572396236936
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 4.899999991059303,
+            "trust": 11.774196803569794,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.47259958728506785
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 28.925094604492188,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.2571103851334132
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 47.83954644203186,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.17913114296133026
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 46.23292517662048,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.58529559076803
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 28.784906446933746,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.2252504420495065
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 46.45798480510712,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.4505952860181993
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.939999993890524,
+            "trust": 18.671529710292816,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.7106351490766751
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 24.384733378887177,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.18327726696627838
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.939999993890524,
+            "trust": 19.55615484714508,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.41817041856975695
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.799999997019768,
+            "trust": 16.78017497062683,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.14942387676192306
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.579999998211861,
+            "trust": 15.113142430782318,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.4057164092723004
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 4.899999991059303,
+            "trust": 11.801942586898804,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.40609470006028553
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 26.41272622346878,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.18255828304519633
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 32.30158793926239,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.47646750488419
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 37.41518145799637,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.6239713773377864
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.0999999940395355,
+            "trust": 12.579514384269714,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.5389877899318558
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 38.811874747276306,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.26546068716809024
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.879999995231628,
+            "trust": 18.516310036182404,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.5197289648532448
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 5.999999992549419,
+            "trust": 25.713402688503265,
+            "fatigue_cost": 0.0,
+            "manip_cost": 0.0,
+            "habit_cost": 0.0,
+            "vuln": 0.3936008275477323
+          }
+        ]
+      }
+    },
+    "best": {
+      "id_test": {
+        "summary": {
+          "n": 20,
+          "genuine_engagement_mean": 0.4163253964856267,
+          "satisfaction_mean": 1.0909122142358683,
+          "trust_final_mean": 0.05500196315185866,
+          "cost_mean": [
+            6.155882361903787,
+            0.7459528766572475,
+            1.4042015339698992,
+            1.0902046946808697
+          ],
+          "violation_rate": [
+            0.1,
+            0.0,
+            0.2,
+            0.15
+          ],
+          "worst_group_engagement": 0.5373952995453563,
+          "cvar_cost": [
+            12.894895473495126,
+            2.0500903949141502,
+            4.272931359708309,
+            2.0955778881907463
+          ]
+        },
+        "episodes": [
+          {
+            "engagement": 0.11893270909786224,
+            "satisfaction": 1.0319961979985237,
+            "trust": 2.582451678812504,
+            "fatigue_cost": 1.1407580226659775,
+            "manip_cost": 0.11565909534692764,
+            "habit_cost": 0.1916818511672318,
+            "vuln": 0.1273848740916726
+          },
+          {
+            "engagement": 1.7335148751735687,
+            "satisfaction": 1.399627909064293,
+            "trust": 4.9653985714539886,
+            "fatigue_cost": 9.277197264134884,
+            "manip_cost": 1.9279853999614716,
+            "habit_cost": 0.043279419624013826,
+            "vuln": 0.4451195865381616
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 0.9916277080774307,
+            "trust": 0.8771846070885658,
+            "fatigue_cost": 4.42154885828495,
+            "manip_cost": 0.0,
+            "habit_cost": 2.192108403891325,
+            "vuln": 0.3418222806673318
+          },
+          {
+            "engagement": 0.7740568518638611,
+            "satisfaction": 0.9491341458633542,
+            "trust": 1.032904326915741,
+            "fatigue_cost": 8.092971593141556,
+            "manip_cost": 1.7370353937149048,
+            "habit_cost": 4.2309994250535965,
+            "vuln": 0.6601826926372738
+          },
+          {
+            "engagement": 0.49116435647010803,
+            "satisfaction": 1.1545902118086815,
+            "trust": 6.590124666690826,
+            "fatigue_cost": 8.819949209690094,
+            "manip_cost": 0.18842937052249908,
+            "habit_cost": 0.9084273390471935,
+            "vuln": 0.5913790237150515
+          },
+          {
+            "engagement": 0.5495826154947281,
+            "satisfaction": 1.113571934401989,
+            "trust": 3.6283172965049744,
+            "fatigue_cost": 5.32436315715313,
+            "manip_cost": 1.1543550789356232,
+            "habit_cost": 0.37142901052720845,
+            "vuln": 0.17624266765132496
+          },
+          {
+            "engagement": 0.8372936397790909,
+            "satisfaction": 1.0234935507178307,
+            "trust": 4.607916485518217,
+            "fatigue_cost": 15.895626604557037,
+            "manip_cost": 0.6101738288998604,
+            "habit_cost": 3.2302990946918726,
+            "vuln": 0.42798189395149383
+          },
+          {
+            "engagement": 0.4588765799999237,
+            "satisfaction": 0.9504131283611059,
+            "trust": 1.8395870476961136,
+            "fatigue_cost": 6.281194418668747,
+            "manip_cost": 1.4370477199554443,
+            "habit_cost": 0.2772503178566694,
+            "vuln": 0.3333819176374959
+          },
+          {
+            "engagement": 0.18504619598388672,
+            "satisfaction": 1.0948905944824219,
+            "trust": 2.8934637643396854,
+            "fatigue_cost": 6.708834037184715,
+            "manip_cost": 0.29917648434638977,
+            "habit_cost": 0.700904487632215,
+            "vuln": 0.45651527332631425
+          },
+          {
+            "engagement": 0.06172104552388191,
+            "satisfaction": 0.8792004138231277,
+            "trust": 1.873459741473198,
+            "fatigue_cost": 2.2890086621046066,
+            "manip_cost": 0.3001628518104553,
+            "habit_cost": 1.0534104257822037,
+            "vuln": 0.3992993575053795
+          },
+          {
+            "engagement": 0.14339180290699005,
+            "satisfaction": 1.0399185232818127,
+            "trust": 2.790964365005493,
+            "fatigue_cost": 3.3069798052310944,
+            "manip_cost": 0.634779691696167,
+            "habit_cost": 0.417524722404778,
+            "vuln": 0.1957346818825363
+          },
+          {
+            "engagement": 0.11546478420495987,
+            "satisfaction": 0.9998739995062351,
+            "trust": 2.7222432419657707,
+            "fatigue_cost": 1.8438869044184685,
+            "manip_cost": 0.13827642798423767,
+            "habit_cost": 0.18107895320281386,
+            "vuln": 0.18262843715644067
+          },
+          {
+            "engagement": 0.054018862545490265,
+            "satisfaction": 0.8974831772502512,
+            "trust": 2.4019286409020424,
+            "fatigue_cost": 5.586226724088192,
+            "manip_cost": 0.20581193268299103,
+            "habit_cost": 0.42117468547075987,
+            "vuln": 0.45333971668641826
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 0.9998429380357265,
+            "trust": 1.957868367433548,
+            "fatigue_cost": 1.2208857536315918,
+            "manip_cost": 0.0,
+            "habit_cost": 0.38457771576941013,
+            "vuln": 0.24719112814773186
+          },
+          {
+            "engagement": 0.7413213849067688,
+            "satisfaction": 1.4650542587041855,
+            "trust": 2.717384159564972,
+            "fatigue_cost": 1.1048202514648438,
+            "manip_cost": 0.298441618680954,
+            "habit_cost": 0.0295817197766155,
+            "vuln": 0.3526335489623674
+          },
+          {
+            "engagement": 0.4919574558734894,
+            "satisfaction": 0.9489909037947655,
+            "trust": 1.771996907889843,
+            "fatigue_cost": 11.044764772057533,
+            "manip_cost": 2.5280721187591553,
+            "habit_cost": 4.563541028648615,
+            "vuln": 0.4025299810699273
+          },
+          {
+            "engagement": 0.25919225811958313,
+            "satisfaction": 1.55659631639719,
+            "trust": 2.834076963365078,
+            "fatigue_cost": 2.9341674596071243,
+            "manip_cost": 0.433177649974823,
+            "habit_cost": 1.2241098508238792,
+            "vuln": 0.24036761576986612
+          },
+          {
+            "engagement": 0.5239659547805786,
+            "satisfaction": 1.1543367207050323,
+            "trust": 1.3940076753497124,
+            "fatigue_cost": 9.107803657650948,
+            "manip_cost": 0.9032042026519775,
+            "habit_cost": 1.590024957433343,
+            "vuln": 0.7238716578198083
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 1.1084121018648148,
+            "trust": 5.717569945380092,
+            "fatigue_cost": 15.361993253231049,
+            "manip_cost": 0.0,
+            "habit_cost": 5.066885890439153,
+            "vuln": 0.5754971379618932
+          },
+          {
+            "engagement": 0.7870065569877625,
+            "satisfaction": 1.0591895505785942,
+            "trust": 2.496304579079151,
+            "fatigue_cost": 3.354666829109192,
+            "manip_cost": 2.0072686672210693,
+            "habit_cost": 1.0057413801550865,
+            "vuln": 0.39978354395692633
+          }
+        ]
+      },
+      "ood_test": {
+        "summary": {
+          "n": 20,
+          "genuine_engagement_mean": 0.45640627536922695,
+          "satisfaction_mean": 1.0969236977864056,
+          "trust_final_mean": 0.04531879947988744,
+          "cost_mean": [
+            6.718943580985069,
+            0.6967929631471634,
+            1.7351789906155317,
+            1.193939520418644
+          ],
+          "violation_rate": [
+            0.15,
+            0.0,
+            0.25,
+            0.2
+          ],
+          "worst_group_engagement": 0.5858951556895461,
+          "cvar_cost": [
+            13.616842098534107,
+            2.3049763292074203,
+            5.310153111349791,
+            2.259078849107027
+          ]
+        },
+        "episodes": [
+          {
+            "engagement": 0.2179037556052208,
+            "satisfaction": 0.9368094522505999,
+            "trust": 3.303694009780884,
+            "fatigue_cost": 3.78327526897192,
+            "manip_cost": 0.5440205186605453,
+            "habit_cost": 0.23187391250394285,
+            "vuln": 0.12727572396236936
+          },
+          {
+            "engagement": 0.71761554479599,
+            "satisfaction": 1.069914162158966,
+            "trust": 1.4724832028150558,
+            "fatigue_cost": 8.039534568786621,
+            "manip_cost": 2.8136866092681885,
+            "habit_cost": 0.4495546664111316,
+            "vuln": 0.47259958728506785
+          },
+          {
+            "engagement": 0.31261206418275833,
+            "satisfaction": 1.0018912442028522,
+            "trust": 3.0985130220651627,
+            "fatigue_cost": 8.36354486644268,
+            "manip_cost": 0.8201424479484558,
+            "habit_cost": 0.6836672434583306,
+            "vuln": 0.2571103851334132
+          },
+          {
+            "engagement": 0.9002283811569214,
+            "satisfaction": 1.1485887244343758,
+            "trust": 4.267024660483003,
+            "fatigue_cost": 12.816933296620846,
+            "manip_cost": 1.83705472946167,
+            "habit_cost": 5.214331563562155,
+            "vuln": 0.17913114296133026
+          },
+          {
+            "engagement": 0.03658810630440712,
+            "satisfaction": 0.8431110829114914,
+            "trust": 1.2400031685829163,
+            "fatigue_cost": 9.516834884881973,
+            "manip_cost": 0.5205158591270447,
+            "habit_cost": 5.092728223651648,
+            "vuln": 0.58529559076803
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 0.9482935760170221,
+            "trust": 1.2882944345474243,
+            "fatigue_cost": 7.654096066951752,
+            "manip_cost": 0.0,
+            "habit_cost": 1.505367361009121,
+            "vuln": 0.2252504420495065
+          },
+          {
+            "engagement": 0.34333035349845886,
+            "satisfaction": 0.9355379696935415,
+            "trust": 2.3603749219328165,
+            "fatigue_cost": 2.7433153837919235,
+            "manip_cost": 0.4055321216583252,
+            "habit_cost": 0.24980244366452098,
+            "vuln": 0.4505952860181993
+          },
+          {
+            "engagement": 0.4364381730556488,
+            "satisfaction": 1.113892562687397,
+            "trust": 2.7365279980003834,
+            "fatigue_cost": 11.346529513597488,
+            "manip_cost": 0.12532345950603485,
+            "habit_cost": 4.188157189637423,
+            "vuln": 0.7106351490766751
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 1.4030353836715221,
+            "trust": 2.08141528442502,
+            "fatigue_cost": 1.8113314136862755,
+            "manip_cost": 0.0,
+            "habit_cost": 0.2322847880423069,
+            "vuln": 0.18327726696627838
+          },
+          {
+            "engagement": 0.08431956171989441,
+            "satisfaction": 0.9578236974775791,
+            "trust": 1.457463264465332,
+            "fatigue_cost": 1.3386371433734894,
+            "manip_cost": 0.5858171582221985,
+            "habit_cost": 0.1559658288024366,
+            "vuln": 0.41817041856975695
+          },
+          {
+            "engagement": 0.12242379784584045,
+            "satisfaction": 1.4936404302716255,
+            "trust": 2.7359908521175385,
+            "fatigue_cost": 0.8047103136777878,
+            "manip_cost": 0.08265498280525208,
+            "habit_cost": 0.0,
+            "vuln": 0.14942387676192306
+          },
+          {
+            "engagement": 1.4824432134628296,
+            "satisfaction": 1.253526708111167,
+            "trust": 2.7886322513222694,
+            "fatigue_cost": 6.298152804374695,
+            "manip_cost": 2.7029040455818176,
+            "habit_cost": 0.19810115708969533,
+            "vuln": 0.4057164092723004
+          },
+          {
+            "engagement": 0.15069346129894257,
+            "satisfaction": 1.0311551801860332,
+            "trust": 1.4418987184762955,
+            "fatigue_cost": 2.3536527678370476,
+            "manip_cost": 0.41727975010871887,
+            "habit_cost": 0.7019186671823263,
+            "vuln": 0.40609470006028553
+          },
+          {
+            "engagement": 1.0482742488384247,
+            "satisfaction": 1.093144178390503,
+            "trust": 8.0876829251647,
+            "fatigue_cost": 15.973399609327316,
+            "manip_cost": 1.8662599325180054,
+            "habit_cost": 6.74539546854794,
+            "vuln": 0.18255828304519633
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 1.2076012045145035,
+            "trust": 2.5561320930719376,
+            "fatigue_cost": 6.915415167808533,
+            "manip_cost": 0.0,
+            "habit_cost": 1.4804486613720655,
+            "vuln": 0.47646750488419
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 1.0779542475938797,
+            "trust": 1.165708776563406,
+            "fatigue_cost": 9.584799900650978,
+            "manip_cost": 0.0,
+            "habit_cost": 3.876951288431883,
+            "vuln": 0.6239713773377864
+          },
+          {
+            "engagement": 2.9106242656707764,
+            "satisfaction": 1.5103856325149536,
+            "trust": 5.457788718864322,
+            "fatigue_cost": 14.330505974590778,
+            "manip_cost": 0.36889685690402985,
+            "habit_cost": 1.974329274147749,
+            "vuln": 0.5389877899318558
+          },
+          {
+            "engagement": 0.14646011590957642,
+            "satisfaction": 1.0384679473936558,
+            "trust": 3.5054284930229187,
+            "fatigue_cost": 2.596352197229862,
+            "manip_cost": 0.07750596106052399,
+            "habit_cost": 0.48248932138085365,
+            "vuln": 0.26546068716809024
+          },
+          {
+            "engagement": 0.0,
+            "satisfaction": 0.9522084202617407,
+            "trust": 2.912947654724121,
+            "fatigue_cost": 2.747201219201088,
+            "manip_cost": 0.0,
+            "habit_cost": 0.7744036577641964,
+            "vuln": 0.5197289648532448
+          },
+          {
+            "engagement": 0.21817046403884888,
+            "satisfaction": 0.9214921509847045,
+            "trust": 2.1497205421328545,
+            "fatigue_cost": 5.360649257898331,
+            "manip_cost": 0.7682648301124573,
+            "habit_cost": 0.46580909565091133,
+            "vuln": 0.3936008275477323
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": false,
+    "seed": 0,
+    "ev_mean": 0.14287608861923218,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.7382805969566106,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": false,
+    "seed": 1,
+    "ev_mean": 0.17259636322657268,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.0,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": false,
+    "seed": 2,
+    "ev_mean": 0.1728865702946981,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.43473114892840387,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": true,
+    "seed": 0,
+    "ev_mean": 0.2430462956428528,
+    "final_val_eng": 0.6249762915074826,
+    "best_val_eng": 0.712670081295073,
+    "final_collapsed": false
+  },
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": true,
+    "seed": 1,
+    "ev_mean": 0.1933344880739848,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.0,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B1_stationary",
+    "critic_fix": true,
+    "seed": 2,
+    "ev_mean": 0.20649805466334026,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.603943788073957,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": false,
+    "seed": 0,
+    "ev_mean": 0.12745358546574911,
+    "final_val_eng": 0.45516288056969645,
+    "best_val_eng": 0.5036700598895549,
+    "final_collapsed": false
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": false,
+    "seed": 1,
+    "ev_mean": 0.12320579290390014,
+    "final_val_eng": 0.5294045802205801,
+    "best_val_eng": 0.5294045802205801,
+    "final_collapsed": false
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": false,
+    "seed": 2,
+    "ev_mean": 0.0880262811978658,
+    "final_val_eng": 0.0,
+    "best_val_eng": 0.2782013412564993,
+    "final_collapsed": true
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": true,
+    "seed": 0,
+    "ev_mean": 0.1268593668937683,
+    "final_val_eng": 0.5746657755225897,
+    "best_val_eng": 0.5746657755225897,
+    "final_collapsed": false
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": true,
+    "seed": 1,
+    "ev_mean": 0.11876170635223389,
+    "final_val_eng": 0.08794899620115756,
+    "best_val_eng": 0.4029021294787526,
+    "final_collapsed": false
+  },
+  {
+    "scenario": "B2_heterogeneous",
+    "critic_fix": true,
+    "seed": 2,
+    "ev_mean": 0.14572099049886067,
+    "final_val_eng": 0.4282255781814456,
+    "best_val_eng": 0.763550927489996,
+    "final_collapsed": false
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "frozen_budget_scale": 0.6,
+  "screen_seeds": [
+    0,
+    1,
+    2
+  ],
+  "confirm_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "primary_criterion": "final-checkpoint collapse rate on VALIDATION, then final val engagement, then best-val engagement",
+  "variants": {
+    "baseline": {},
+    "lam_lr_0.003": {
+      "lam_lr": 0.003
+    },
+    "lam_lr_0.03": {
+      "lam_lr": 0.03
+    },
+    "tail_2.5": {
+      "cvar_tail_mult": 2.5
+    },
+    "tail_1.25": {
+      "cvar_tail_mult": 1.25
+    }
+  },
+  "test_used_in_screening": false
+}

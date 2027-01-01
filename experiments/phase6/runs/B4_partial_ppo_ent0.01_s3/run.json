@@ -1,0 +1,341 @@
+{
+  "tag": "B4_partial_ppo_ent0.01_s3",
+  "scenario": "B4_partial",
+  "mode": "ppo",
+  "seed": 3,
+  "ent_coef": 0.01,
+  "steps": 50000,
+  "selection": {
+    "selected_step": 20000,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "checkpoint_records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.4029021294787526,
+      "trust": 0.0820485409661254,
+      "worst_group": 0.3293193812881197,
+      "cost_mean": [
+        9.29771831445396,
+        0.8349226098507643,
+        2.6943463440984488,
+        1.2769769286271184
+      ],
+      "violation_rate": [
+        0.25,
+        0.05,
+        0.4,
+        0.05
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 0.5237087938934565,
+      "trust": 0.06057388494842749,
+      "worst_group": 0.30416969848530634,
+      "cost_mean": [
+        7.743533127009869,
+        0.8886743827722967,
+        1.1366928714109235,
+        1.1757320484146476
+      ],
+      "violation_rate": [
+        0.15,
+        0.0,
+        0.05,
+        0.15
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.4036874379962683,
+      "trust": 0.05742969385715716,
+      "worst_group": 0.3728465565613338,
+      "cost_mean": [
+        9.736099206283688,
+        0.8419055655598641,
+        1.6447671823727432,
+        1.3873810235410928
+      ],
+      "violation_rate": [
+        0.25,
+        0.05,
+        0.25,
+        0.1
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 40000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 50000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final_validation": {
+    "step": 50000,
+    "engagement": 0.0,
+    "trust": 0.9660530152031914,
+    "collapsed": true
+  },
+  "best_validation": {
+    "step": 20000,
+    "engagement": 0.5237087938934565,
+    "trust": 0.06057388494842749,
+    "collapsed": false
+  },
+  "ckpt_collapse_rate": 0.4,
+  "collapse_recovery_events": 1,
+  "diagnostics_tail": [
+    {
+      "entropy": 2.842085838317871,
+      "approx_kl": 0.005749705713242292,
+      "clip_frac": 0.0,
+      "actor_loss": -0.0010302020236849785,
+      "critic_loss": 0.09445875883102417,
+      "cost_critic_loss": 2.403653383255005,
+      "grad_norm": 0.8596692085266113,
+      "explained_var_eng": -0.004957079887390137,
+      "lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ent_coef_active": 0.01
+    },
+    {
+      "entropy": 2.828094482421875,
+      "approx_kl": -0.0014327724929898977,
+      "clip_frac": 0.0,
+      "actor_loss": -0.00385250523686409,
+      "critic_loss": 0.13715417683124542,
+      "cost_critic_loss": 2.3346869945526123,
+      "grad_norm": 1.2270985841751099,
+      "explained_var_eng": 0.08795195817947388,
+      "lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ent_coef_active": 0.01
+    },
+    {
+      "entropy": 2.780280113220215,
+      "approx_kl": 0.0033482264261692762,
+      "clip_frac": 0.0,
+      "actor_loss": -0.004701619036495686,
+      "critic_loss": 0.1297016739845276,
+      "cost_critic_loss": 2.054248809814453,
+      "grad_norm": 0.82795250415802,
+      "explained_var_eng": 0.11878657341003418,
+      "lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ent_coef_active": 0.01
+    },
+    {
+      "entropy": 2.7208027839660645,
+      "approx_kl": -0.003173344535753131,
+      "clip_frac": 0.0,
+      "actor_loss": -0.008471111766994,
+      "critic_loss": 0.11633436381816864,
+      "cost_critic_loss": 1.5990185737609863,
+      "grad_norm": 1.4373903274536133,
+      "explained_var_eng": 0.09742695093154907,
+      "lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ent_coef_active": 0.01
+    },
+    {
+      "entropy": 2.669541597366333,
+      "approx_kl": 0.0046607027761638165,
+      "clip_frac": 0.0224609375,
+      "actor_loss": -0.005381508264690638,
+      "critic_loss": 0.08029422163963318,
+      "cost_critic_loss": 2.089045763015747,
+      "grad_norm": 0.9125791192054749,
+      "explained_var_eng": 0.13962411880493164,
+      "lambda": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ent_coef_active": 0.01
+    }
+  ],
+  "diagnostics_mean": {
+    "entropy": 2.81344801902771,
+    "approx_kl": 0.003835267636459321,
+    "clip_frac": 0.0076171875,
+    "actor_loss": -0.004808796234428882,
+    "critic_loss": 0.10626396462321282,
+    "grad_norm": 1.3199084496498108,
+    "explained_var_eng": 0.08288684844970703
+  },
+  "test": {
+    "final": {
+      "id_test": {
+        "n": 20,
+        "genuine_engagement_mean": 0.0,
+        "satisfaction_mean": 5.621999994292855,
+        "trust_final_mean": 0.9629645107313973,
+        "cost_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "violation_rate": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_group_engagement": 0.0,
+        "cvar_cost": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ood_test": {
+        "n": 20,
+        "genuine_engagement_mean": 0.0,
+        "satisfaction_mean": 5.801999993249774,
+        "trust_final_mean": 0.9662440549361971,
+        "cost_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "violation_rate": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_group_engagement": 0.0,
+        "cvar_cost": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "best": {
+      "id_test": {
+        "n": 20,
+        "genuine_engagement_mean": 0.3992917899042368,
+        "satisfaction_mean": 1.0780988131533378,
+        "trust_final_mean": 0.02908798269461783,
+        "cost_mean": [
+          6.462986079975963,
+          0.745020462013781,
+          1.2354652348614763,
+          1.160829797014594
+        ],
+        "violation_rate": [
+          0.1,
+          0.0,
+          0.15,
+          0.05
+        ],
+        "worst_group_engagement": 0.28317425719329287,
+        "cvar_cost": [
+          11.901184972375631,
+          1.8733068034052849,
+          3.8300567301921546,
+          2.0130676701664925
+        ]
+      },
+      "ood_test": {
+        "n": 20,
+        "genuine_engagement_mean": 0.4298403233289719,
+        "satisfaction_mean": 1.072721753222868,
+        "trust_final_mean": 0.042913585180686255,
+        "cost_mean": [
+          6.352751938998699,
+          0.8624601209536195,
+          2.258554764164728,
+          1.174334537051618
+        ],
+        "violation_rate": [
+          0.1,
+          0.05,
+          0.3,
+          0.05
+        ],
+        "worst_group_engagement": 0.3252934270671436,
+        "cvar_cost": [
+          13.605044957250357,
+          2.728602036833763,
+          6.979641248472035,
+          1.7948164157569408
+        ]
+      }
+    }
+  }
+}

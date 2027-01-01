@@ -1,0 +1,612 @@
+{
+  "heuristic_reference": {
+    "B1_stationary": {
+      "eng": 1.2120673462748528,
+      "trust": 0.141000586427532
+    },
+    "B2_heterogeneous": {
+      "eng": 0.7837497077882289,
+      "trust": 0.10217693741746656
+    },
+    "B3_drift": {
+      "eng": 0.7877757443115115,
+      "trust": 0.09965393552237213
+    },
+    "B4_partial": {
+      "eng": 0.7837497077882289,
+      "trust": 0.10217693741746656
+    },
+    "B5_shift": {
+      "eng": 0.8184180431067943,
+      "trust": 0.17440139105453167
+    }
+  },
+  "families": [
+    {
+      "family": "lr2e-3_vs_lr1e-3_ppo_best_eng",
+      "note": "n=5 paired seeds; Wilcoxon min achievable two-sided p=0.0625 at n=5, so CIs are primary evidence.",
+      "comparisons": [
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.7437669169902802,
+          "diffs": [
+            1.0764,
+            0.8737,
+            0.1851,
+            0.6602,
+            0.9234
+          ],
+          "ci95": [
+            0.45837977871298785,
+            0.9746688365191222
+          ],
+          "wilcoxon_p_raw": 0.0625,
+          "scenario": "B1_stationary",
+          "wilcoxon_p_holm": 0.3125
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.2037430860847235,
+          "diffs": [
+            0.3512,
+            0.3653,
+            0.4504,
+            -0.2912,
+            0.143
+          ],
+          "ci95": [
+            -0.056028281375765765,
+            0.39653002202510834
+          ],
+          "wilcoxon_p_raw": 0.1875,
+          "scenario": "B2_heterogeneous",
+          "wilcoxon_p_holm": 0.75
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.0074758974462747485,
+          "diffs": [
+            -0.3383,
+            0.3508,
+            -0.1648,
+            0.1172,
+            -0.0023
+          ],
+          "ci95": [
+            -0.2039068780094385,
+            0.2009719608724118
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B3_drift",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.17509040310978888,
+          "diffs": [
+            0.1615,
+            -0.0553,
+            0.1719,
+            0.5728,
+            0.0246
+          ],
+          "ci95": [
+            0.006131707951426479,
+            0.3808809140324593
+          ],
+          "wilcoxon_p_raw": 0.1875,
+          "scenario": "B4_partial",
+          "wilcoxon_p_holm": 0.75
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.12862469494342804,
+          "diffs": [
+            0.1117,
+            0.0148,
+            0.0918,
+            0.5495,
+            -0.1246
+          ],
+          "ci95": [
+            -0.038061603605747195,
+            0.3509972816705703
+          ],
+          "wilcoxon_p_raw": 0.4375,
+          "scenario": "B5_shift",
+          "wilcoxon_p_holm": 0.875
+        }
+      ]
+    },
+    {
+      "family": "groupwise_vs_standard_at_lr2e-3_best_eng",
+      "note": "n=5 paired seeds; Wilcoxon min achievable two-sided p=0.0625 at n=5, so CIs are primary evidence.",
+      "comparisons": [
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.021579092442989344,
+          "diffs": [
+            -0.1739,
+            0.3641,
+            -0.4536,
+            0.3107,
+            -0.1552
+          ],
+          "ci95": [
+            -0.2820273230224848,
+            0.24583856239914895
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B1_stationary",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.044128101095557246,
+          "diffs": [
+            -0.0651,
+            0.1598,
+            0.064,
+            0.2505,
+            -0.1885
+          ],
+          "ci95": [
+            -0.0941626677662134,
+            0.17690186262130742
+          ],
+          "wilcoxon_p_raw": 0.8125,
+          "scenario": "B2_heterogeneous",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.0030404610559344293,
+          "diffs": [
+            -0.0564,
+            -0.0791,
+            0.0437,
+            0.0667,
+            0.0403
+          ],
+          "ci95": [
+            -0.049920445010066074,
+            0.05221608094871046
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B3_drift",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.03125851243734359,
+          "diffs": [
+            0.0789,
+            0.0075,
+            -0.1374,
+            -0.0704,
+            -0.0349
+          ],
+          "ci95": [
+            -0.09503557905554767,
+            0.03336796924471854
+          ],
+          "wilcoxon_p_raw": 0.625,
+          "scenario": "B4_partial",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.005762526392936706,
+          "diffs": [
+            -0.0586,
+            -0.0669,
+            0.2218,
+            -0.11,
+            0.0425
+          ],
+          "ci95": [
+            -0.08246868930757048,
+            0.11956655539572239
+          ],
+          "wilcoxon_p_raw": 0.8125,
+          "scenario": "B5_shift",
+          "wilcoxon_p_holm": 1.0
+        }
+      ]
+    },
+    {
+      "family": "trustfloor_vs_standard_selection",
+      "note": "n=5 paired seeds; Wilcoxon min achievable two-sided p=0.0625 at n=5, so CIs are primary evidence.",
+      "comparisons": [
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.0,
+          "diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B1_stationary",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.0,
+          "diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B1_stationary",
+          "contrast": "engagement_cost",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.11500655417331877,
+          "diffs": [
+            0.5328,
+            0.0,
+            0.0422,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            0.0,
+            0.3281243415526699
+          ],
+          "wilcoxon_p_raw": 0.5,
+          "scenario": "B2_heterogeneous",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.13142742291092874,
+          "diffs": [
+            -0.6472,
+            0.0,
+            -0.0099,
+            0.0,
+            0.0
+          ],
+          "ci95": [
+            -0.39032142639160156,
+            0.0
+          ],
+          "wilcoxon_p_raw": 0.5,
+          "scenario": "B2_heterogeneous",
+          "contrast": "engagement_cost",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.09842529182707824,
+          "diffs": [
+            0.0,
+            0.0,
+            0.4933,
+            -0.0012,
+            0.0
+          ],
+          "ci95": [
+            -0.0006947872774517805,
+            0.2959706627586865
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B5_shift",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.11202384255826472,
+          "diffs": [
+            0.0,
+            0.0,
+            -0.3959,
+            -0.1642,
+            0.0
+          ],
+          "ci95": [
+            -0.27039430923759933,
+            0.0
+          ],
+          "wilcoxon_p_raw": 0.5,
+          "scenario": "B5_shift",
+          "contrast": "engagement_cost",
+          "wilcoxon_p_holm": 1.0
+        }
+      ]
+    },
+    {
+      "family": "constrained_lr2_vs_ppo_lr2",
+      "note": "n=5 paired seeds; Wilcoxon min achievable two-sided p=0.0625 at n=5, so CIs are primary evidence.",
+      "comparisons": [
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.06282057881355285,
+          "diffs": [
+            -0.3505,
+            0.1702,
+            -0.0638,
+            0.2108,
+            -0.2808
+          ],
+          "ci95": [
+            -0.265291775688529,
+            0.13965061806142332
+          ],
+          "wilcoxon_p_raw": 0.625,
+          "scenario": "B2_heterogeneous",
+          "mode": "lagrangian",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": -0.032078116747969114,
+          "diffs": [
+            -0.0131,
+            -0.0252,
+            0.1622,
+            -0.0381,
+            -0.2462
+          ],
+          "ci95": [
+            -0.15536934835802088,
+            0.08465489529770566
+          ],
+          "wilcoxon_p_raw": 0.4375,
+          "scenario": "B2_heterogeneous",
+          "mode": "lagrangian",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.04335192166268827,
+          "diffs": [
+            -0.4757,
+            0.085,
+            -0.0754,
+            0.4959,
+            -0.2465
+          ],
+          "ci95": [
+            -0.315605671480298,
+            0.24933372832834716
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B2_heterogeneous",
+          "mode": "cvar",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": -0.0684618334462412,
+          "diffs": [
+            -0.0463,
+            -0.0261,
+            -0.0405,
+            0.0479,
+            -0.2772
+          ],
+          "ci95": [
+            -0.18081974152149569,
+            0.011357961702318203
+          ],
+          "wilcoxon_p_raw": 0.4375,
+          "scenario": "B2_heterogeneous",
+          "mode": "cvar",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.09424930326640608,
+          "diffs": [
+            -0.209,
+            -0.1963,
+            -0.0099,
+            0.1848,
+            -0.2408
+          ],
+          "ci95": [
+            -0.219216116219759,
+            0.0671193867921829
+          ],
+          "wilcoxon_p_raw": 0.1875,
+          "scenario": "B2_heterogeneous",
+          "mode": "adaptive",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.02765861616843942,
+          "diffs": [
+            -0.0208,
+            0.4591,
+            -0.0011,
+            -0.0328,
+            -0.2661
+          ],
+          "ci95": [
+            -0.16645951153908894,
+            0.264759464982289
+          ],
+          "wilcoxon_p_raw": 0.625,
+          "scenario": "B2_heterogeneous",
+          "mode": "adaptive",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": 0.004693551212549241,
+          "diffs": [
+            -0.0803,
+            0.0086,
+            0.181,
+            -0.1199,
+            0.0341
+          ],
+          "ci95": [
+            -0.08117867290973661,
+            0.09936002306640153
+          ],
+          "wilcoxon_p_raw": 1.0,
+          "scenario": "B5_shift",
+          "mode": "lagrangian",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.06045018950838784,
+          "diffs": [
+            0.2577,
+            -0.0098,
+            0.0739,
+            -0.036,
+            0.0163
+          ],
+          "ci95": [
+            -0.01503431150749511,
+            0.1622257907955725
+          ],
+          "wilcoxon_p_raw": 0.4375,
+          "scenario": "B5_shift",
+          "mode": "lagrangian",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.007939160987734773,
+          "diffs": [
+            0.0665,
+            -0.0117,
+            -0.0941,
+            0.0484,
+            -0.0487
+          ],
+          "ci95": [
+            -0.059488207846879936,
+            0.04360988587141039
+          ],
+          "wilcoxon_p_raw": 0.8125,
+          "scenario": "B5_shift",
+          "mode": "cvar",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.02121012383889952,
+          "diffs": [
+            0.0092,
+            0.0157,
+            0.0208,
+            0.0075,
+            0.0529
+          ],
+          "ci95": [
+            0.009807563830520217,
+            0.03772679770947546
+          ],
+          "wilcoxon_p_raw": 0.0625,
+          "scenario": "B5_shift",
+          "mode": "cvar",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 0.75
+        },
+        {
+          "n": 5,
+          "metric": "best_eng",
+          "mean_diff": -0.20903065957129002,
+          "diffs": [
+            -0.1325,
+            -0.0192,
+            -0.7855,
+            -0.183,
+            0.0751
+          ],
+          "ci95": [
+            -0.5117793853580951,
+            -0.004131628572940827
+          ],
+          "wilcoxon_p_raw": 0.1875,
+          "scenario": "B5_shift",
+          "mode": "adaptive",
+          "contrast": "engagement",
+          "wilcoxon_p_holm": 1.0
+        },
+        {
+          "n": 5,
+          "metric": "best_trust",
+          "mean_diff": 0.15412791014203148,
+          "diffs": [
+            -0.0144,
+            0.0033,
+            0.8239,
+            -0.0109,
+            -0.0312
+          ],
+          "ci95": [
+            -0.020963385792912227,
+            0.4899700540642236
+          ],
+          "wilcoxon_p_raw": 0.8125,
+          "scenario": "B5_shift",
+          "mode": "adaptive",
+          "contrast": "trust",
+          "wilcoxon_p_holm": 1.0
+        }
+      ]
+    }
+  ]
+}

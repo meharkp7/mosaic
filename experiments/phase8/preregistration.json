@@ -1,0 +1,13 @@
+{
+  "budget_scale_frozen_from_phase7": 0.6,
+  "effective_budgets": [
+    7.200000286102295,
+    1.8000000715255737,
+    1.8000000715255737,
+    1.2000000476837158
+  ],
+  "critic_adoption_rule": ">=+0.03 EV on both B1 and B2 and best-val eng drop >-0.05 (validation only)",
+  "critic_fix_adopted": false,
+  "crossed_factor_design": "modes x critic_fix(True/False) regardless of adoption",
+  "test_evaluated_before_this_file": false
+}

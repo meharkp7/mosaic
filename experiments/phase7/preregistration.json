@@ -1,0 +1,19 @@
+{
+  "chosen_budget_scale": 0.6,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ],
+  "effective_budgets": [
+    7.200000286102295,
+    1.8000000715255737,
+    1.8000000715255737,
+    1.2000000476837158
+  ],
+  "critic_fix_adopted": false,
+  "selection_criteria": "smallest scale with binding>=0.30, rec_frac>=0.30, val_eng>=0.15 on VALIDATION; fallback max binding among active",
+  "chosen_from_validation_only": true,
+  "test_evaluated_before_freeze": false
+}

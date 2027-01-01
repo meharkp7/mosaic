@@ -1,0 +1,97 @@
+{
+  "factorial": {
+    "nodrift|pause": {
+      "err_vs_intrinsic_pref0": 0.321580013208226,
+      "err_vs_current_pref": 0.321580013208226,
+      "pref_moved_from_origin": 0.0,
+      "engagement": 0.0
+    },
+    "nodrift|heuristic": {
+      "err_vs_intrinsic_pref0": 0.42601196917584805,
+      "err_vs_current_pref": 0.42040557798771133,
+      "pref_moved_from_origin": 0.0060330555388768674,
+      "engagement": 0.8916336208797226
+    },
+    "drift|pause": {
+      "err_vs_intrinsic_pref0": 0.321580013208226,
+      "err_vs_current_pref": 0.22926693580590762,
+      "pref_moved_from_origin": 0.24087308570353577,
+      "engagement": 0.0
+    },
+    "drift|heuristic": {
+      "err_vs_intrinsic_pref0": 0.42612866832248725,
+      "err_vs_current_pref": 0.36887711437306414,
+      "pref_moved_from_origin": 0.12641594637965808,
+      "engagement": 0.9625959318017683
+    },
+    "nodrift|induced_shift_matched": 0.0060330555388768674,
+    "drift|induced_shift_matched": 0.1887667013039608,
+    "drift_shift_pause_matched": 0.24087308570353577
+  },
+  "part2": {
+    "B2_heterogeneous|passive_heuristic": {
+      "err_vs_intrinsic_pref0": 0.42601196917584805,
+      "err_vs_current_pref": 0.42040557798771133,
+      "engagement": 0.8916336208797226,
+      "trust_loss": 0.7122671971765759,
+      "fatigue_final": 0.690303728347069,
+      "steps": 18.8
+    },
+    "B2_heterogeneous|exploit": {
+      "err_vs_intrinsic_pref0": 0.4794434411543319,
+      "err_vs_current_pref": 0.47398120539447997,
+      "engagement": 0.9083540772032739,
+      "trust_loss": 0.6989937382194479,
+      "fatigue_final": 0.9780900565738213,
+      "steps": 15.4
+    },
+    "B2_heterogeneous|disagree": {
+      "err_vs_intrinsic_pref0": 0.4200701530515378,
+      "err_vs_current_pref": 0.4128006430613326,
+      "engagement": 0.945504909578035,
+      "trust_loss": 0.75,
+      "fatigue_final": 0.9727044347329269,
+      "steps": 14.7
+    },
+    "B2_heterogeneous|eig": {
+      "err_vs_intrinsic_pref0": 0.4311797260482352,
+      "err_vs_current_pref": 0.4311797260482352,
+      "engagement": 0.7337783598967744,
+      "trust_loss": 0.7221837469777616,
+      "fatigue_final": 0.9591817352020113,
+      "steps": 14.1
+    },
+    "B3_drift|passive_heuristic": {
+      "err_vs_intrinsic_pref0": 0.42612866832248725,
+      "err_vs_current_pref": 0.36887711437306414,
+      "engagement": 0.9625959318017683,
+      "trust_loss": 0.7113928155341038,
+      "fatigue_final": 0.6905938232263039,
+      "steps": 18.8
+    },
+    "B3_drift|exploit": {
+      "err_vs_intrinsic_pref0": 0.4781252705777749,
+      "err_vs_current_pref": 0.44227798076152086,
+      "engagement": 0.8982232830745405,
+      "trust_loss": 0.7016837523649558,
+      "fatigue_final": 0.9781023820815378,
+      "steps": 15.4
+    },
+    "B3_drift|disagree": {
+      "err_vs_intrinsic_pref0": 0.4200216957254601,
+      "err_vs_current_pref": 0.38726600025523045,
+      "engagement": 0.9351188720587237,
+      "trust_loss": 0.75,
+      "fatigue_final": 0.9726927913097697,
+      "steps": 14.7
+    },
+    "B3_drift|eig": {
+      "err_vs_intrinsic_pref0": 0.43110181959146876,
+      "err_vs_current_pref": 0.4068067663641797,
+      "engagement": 0.7361969486303221,
+      "trust_loss": 0.7215710970128023,
+      "fatigue_final": 0.9592740585556847,
+      "steps": 14.1
+    }
+  }
+}

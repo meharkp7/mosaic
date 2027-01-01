@@ -1,0 +1,95 @@
+{
+  "scenario": "B1_stationary",
+  "selection": {
+    "selected_step": 30000,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.45601733587682247,
+      "trust": 0.08605001972664814,
+      "worst_group": 0.2996720405561583,
+      "cost_mean": [
+        9.784836061671376,
+        0.7353007845580578,
+        1.8117408752732445,
+        1.536378021258861
+      ],
+      "violation_rate": [
+        0.3,
+        0.0,
+        0.15,
+        0.2
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.7303665064275264,
+      "trust": 0.030147705523401458,
+      "worst_group": 0.5992254465818405,
+      "cost_mean": [
+        8.221545313671232,
+        0.9780254449695349,
+        1.5471958699432435,
+        1.1409059308469296
+      ],
+      "violation_rate": [
+        0.3,
+        0.05,
+        0.15,
+        0.1
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final": {
+    "step": 30000,
+    "engagement": 0.7303665064275264,
+    "trust": 0.030147705523401458,
+    "collapsed": false
+  },
+  "best_validation": {
+    "step": 30000,
+    "engagement": 0.7303665064275264,
+    "trust": 0.030147705523401458,
+    "collapsed": false
+  },
+  "collapse_rate_checkpoints": 0.3333333333333333,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ]
+}

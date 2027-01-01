@@ -1,0 +1,38 @@
+{
+  "B2_heterogeneous|baseline6": {
+    "pref_error_mean": 0.49789743176870754,
+    "fatigue_error_mean": 0.7230987148070752,
+    "pred_loglik_mean": -0.5910855531317553,
+    "ess_mean": 4.426353406375026
+  },
+  "B2_heterogeneous|tracking12": {
+    "pref_error_mean": 0.5673994656188273,
+    "fatigue_error_mean": 0.7904131396439541,
+    "pred_loglik_mean": -0.5795752010516935,
+    "ess_mean": 10.390367109343016
+  },
+  "B3_drift|baseline6": {
+    "pref_error_mean": 0.45461506845256566,
+    "fatigue_error_mean": 0.7220384863260706,
+    "pred_loglik_mean": -0.5910855531317553,
+    "ess_mean": 4.426353406375026
+  },
+  "B3_drift|tracking12": {
+    "pref_error_mean": 0.45601953428924363,
+    "fatigue_error_mean": 0.7893283790552376,
+    "pred_loglik_mean": -0.5795752010516935,
+    "ess_mean": 10.36248137046518
+  },
+  "B4_partial|baseline6": {
+    "pref_error_mean": 0.4942393500619814,
+    "fatigue_error_mean": 0.725090846049443,
+    "pred_loglik_mean": -0.566056235678442,
+    "ess_mean": 4.446563264825807
+  },
+  "B4_partial|tracking12": {
+    "pref_error_mean": 0.4563670684773418,
+    "fatigue_error_mean": 0.08274148358452846,
+    "pred_loglik_mean": -0.5324624167650557,
+    "ess_mean": 9.485526444338442
+  }
+}

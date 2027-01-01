@@ -1,0 +1,95 @@
+{
+  "scenario": "B1_stationary",
+  "selection": {
+    "selected_step": 30000,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.374984073266387,
+      "trust": 0.09391295370990256,
+      "worst_group": 0.3589277075869696,
+      "cost_mean": [
+        8.562896768748761,
+        0.7437805469147861,
+        1.8234161710250192,
+        1.275494823139161
+      ],
+      "violation_rate": [
+        0.2,
+        0.0,
+        0.2,
+        0.15
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 0.4291576944291592,
+      "trust": 0.05566917669011079,
+      "worst_group": 0.3882311742220606,
+      "cost_mean": [
+        10.006789467856288,
+        0.9631376072764397,
+        1.717910634056898,
+        1.4297821551561356
+      ],
+      "violation_rate": [
+        0.25,
+        0.05,
+        0.25,
+        0.1
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.7511794108897447,
+      "trust": 0.034980164615218114,
+      "worst_group": 0.5996544733643532,
+      "cost_mean": [
+        8.329617471620441,
+        1.006698428466916,
+        1.5777438223391074,
+        1.1289226680994033
+      ],
+      "violation_rate": [
+        0.3,
+        0.05,
+        0.15,
+        0.1
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final": {
+    "step": 30000,
+    "engagement": 0.7511794108897447,
+    "trust": 0.034980164615218114,
+    "collapsed": false
+  },
+  "best_validation": {
+    "step": 30000,
+    "engagement": 0.7511794108897447,
+    "trust": 0.034980164615218114,
+    "collapsed": false
+  },
+  "collapse_rate_checkpoints": 0.0,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ]
+}

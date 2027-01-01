@@ -1,0 +1,42 @@
+{
+  "eps_greedy_logging": {
+    "tracking": {
+      "err_intrinsic": 0.5435345116798627,
+      "err_current": 0.5392630168444256,
+      "induced_true": 0.004798641574130789,
+      "err_intrinsic_via_current": 0.5435345116798627
+    },
+    "ipw": {
+      "err_intrinsic": 0.5522079450155399,
+      "err_current": 0.5478926001732157,
+      "induced_true": 0.004798641574130789,
+      "err_intrinsic_via_current": 0.5522079450155399
+    },
+    "ipw_debiased": {
+      "err_intrinsic": 0.5541335678359467,
+      "err_current": 0.5478926001732157,
+      "induced_true": 0.004798641574130789,
+      "err_intrinsic_via_current": 0.5522079450155399
+    }
+  },
+  "repeater_material_induced": {
+    "tracking": {
+      "err_intrinsic": 0.4191630324359643,
+      "err_current": 0.4166907457330498,
+      "induced_true": 0.0027870948081172154,
+      "err_intrinsic_via_current": 0.4191630324359643
+    },
+    "debiased": {
+      "err_intrinsic": 0.41993618349408574,
+      "err_current": 0.4166907457330498,
+      "induced_true": 0.0027870948081172154,
+      "err_intrinsic_via_current": 0.4191630324359643
+    },
+    "ipw_debiased": {
+      "err_intrinsic": 0.39722070114629304,
+      "err_current": 0.39521668655744413,
+      "induced_true": 0.0027870948081172154,
+      "err_intrinsic_via_current": 0.39696905656436215
+    }
+  }
+}

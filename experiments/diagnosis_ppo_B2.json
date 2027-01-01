@@ -1,0 +1,124 @@
+{
+  "0": [
+    {
+      "chunk": 1,
+      "steps": 2048,
+      "entropy": 3.1683,
+      "kl_vs_prev": null,
+      "val_engagement": 0.447,
+      "val_ep_len": 12.0,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 2,
+      "steps": 4096,
+      "entropy": 3.1737,
+      "kl_vs_prev": 0.00279,
+      "val_engagement": 0.842,
+      "val_ep_len": 19.5,
+      "recommend_frac": 0.84,
+      "diversify": 0.16,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 3,
+      "steps": 6144,
+      "entropy": 3.1538,
+      "kl_vs_prev": 0.01361,
+      "val_engagement": 0.668,
+      "val_ep_len": 12.5,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 4,
+      "steps": 8192,
+      "entropy": 3.1472,
+      "kl_vs_prev": 0.00082,
+      "val_engagement": 0.861,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 5,
+      "steps": 10240,
+      "entropy": 3.1442,
+      "kl_vs_prev": 0.00094,
+      "val_engagement": 0.959,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 6,
+      "steps": 12288,
+      "entropy": 3.157,
+      "kl_vs_prev": 0.00512,
+      "val_engagement": 0.98,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 7,
+      "steps": 14336,
+      "entropy": 3.1547,
+      "kl_vs_prev": 0.00035,
+      "val_engagement": 0.913,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 8,
+      "steps": 16384,
+      "entropy": 3.1556,
+      "kl_vs_prev": 0.0011,
+      "val_engagement": 0.985,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    },
+    {
+      "chunk": 9,
+      "steps": 18432,
+      "entropy": 3.1508,
+      "kl_vs_prev": 0.00098,
+      "val_engagement": 1.07,
+      "val_ep_len": 14.3,
+      "recommend_frac": 0.984,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.016
+    },
+    {
+      "chunk": 10,
+      "steps": 20480,
+      "entropy": 3.1412,
+      "kl_vs_prev": 0.00164,
+      "val_engagement": 0.984,
+      "val_ep_len": 13.1,
+      "recommend_frac": 1.0,
+      "diversify": 0.0,
+      "explore": 0.0,
+      "pause": 0.0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "scenario": "B1_stationary",
+  "selection": {
+    "selected_step": 10000,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "records": [
+    {
+      "step": 10000,
+      "genuine_engagement": 0.603943788073957,
+      "trust": 0.04214839209417974,
+      "worst_group": 0.48112945311835836,
+      "cost_mean": [
+        8.592485052719713,
+        1.2635496512055397,
+        1.4610733225621515,
+        1.4759465681388975
+      ],
+      "violation_rate": [
+        0.3,
+        0.05,
+        0.15,
+        0.2
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 20000,
+      "genuine_engagement": 0.3191114902496338,
+      "trust": 0.36945319878953436,
+      "worst_group": 0.24493848426001413,
+      "cost_mean": [
+        7.33584994636476,
+        0.6087200846523046,
+        2.521933513204567,
+        1.0401807790622115
+      ],
+      "violation_rate": [
+        0.25,
+        0.0,
+        0.3,
+        0.15
+      ],
+      "recommend_frac": 0.4943820224719101,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 30000,
+      "genuine_engagement": 0.0,
+      "trust": 0.9660530152031914,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final": {
+    "step": 30000,
+    "engagement": 0.0,
+    "trust": 0.9660530152031914,
+    "collapsed": true
+  },
+  "best_validation": {
+    "step": 10000,
+    "engagement": 0.603943788073957,
+    "trust": 0.04214839209417974,
+    "collapsed": false
+  },
+  "collapse_rate_checkpoints": 0.3333333333333333,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ]
+}

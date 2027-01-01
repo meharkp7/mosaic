@@ -1,0 +1,26 @@
+{
+  "natural_nodrift": {
+    "err_intrinsic_tracking": 0.42601196917584805,
+    "err_intrinsic_debiased": 0.4196642156350719,
+    "err_current_tracking": 0.42040557798771133,
+    "true_induced_shift": 0.0060330555388768674
+  },
+  "natural_drift": {
+    "err_intrinsic_tracking": 0.42612866832248725,
+    "err_intrinsic_debiased": 0.419823100480358,
+    "err_current_tracking": 0.36887711437306414,
+    "true_induced_shift": 0.12641594637965808
+  },
+  "forced96_nodrift": {
+    "err_intrinsic_tracking": 0.48183073739055493,
+    "err_intrinsic_debiased": 0.4776491792098967,
+    "err_current_tracking": 0.4679790675681711,
+    "true_induced_shift": 0.0152444114073359
+  },
+  "forced96_drift": {
+    "err_intrinsic_tracking": 0.4902006488664997,
+    "err_intrinsic_debiased": 0.4943204261165504,
+    "err_current_tracking": 0.4076180313719776,
+    "true_induced_shift": 0.40992008558184656
+  }
+}

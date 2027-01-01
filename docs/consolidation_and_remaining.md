@@ -27,6 +27,35 @@ Closed since the list below was written:
   `cross_session.py` 63%→100% (`tests/test_runners.py`); Playground split
   from 918 lines into `components/playground/*`.
 
+## Study results (items 1, 5, 6, 14 — this session)
+- Item 1 at benchmark scale (`scripts/run_selection_benchmark.py`,
+  `experiments/selection_benchmark/summary.json`; B1–B5 × seeds 0–2,
+  10240 steps, validation-selected PPO): **no Holm-significant engagement
+  win over the heuristic anywhere** (item 14's family correction is built
+  into the same artefact). Selected PPO trails on B1 (−0.44, Holm
+  p=0.028) and matches on B2/B3. The trust-floor variant buys trust on
+  B1 (0.306 vs 0.141) and B4/B5 (0.337 vs 0.102) at engagement cost, and
+  selection still matters operationally: the final checkpoint was
+  collapsed in 3 of 15 runs (B3/B4/B5), never served. The small adaptive
+  probe win above does not survive scale/mode change — item 1 stays open,
+  now with a precise negative result instead of an untested hope.
+- Item 6 (`scripts/run_open_question_probes.py`,
+  `experiments/open_questions/probe.json`): model_consistent belief inside
+  the UnifiedController is **worse** than tracking (B2 engagement 0.677
+  vs 0.768; B4 0.734 vs 0.827; trust a wash). The belief-cycle winner does
+  not transfer; keep `belief_kind='tracking'`. Closed as a negative result.
+- Item 5 (same probe artefact): session pacing across persistent users
+  cuts final fatigue sharply (0.302 vs 0.815 heuristic) and flattens the
+  engagement decline (trend 0.77→0.57 vs 0.68→0.52), with slightly higher
+  final engagement (0.567 vs 0.518); trust is at floor for both. Positive
+  signal — pacing/recovery scheduling deserves a powered follow-up.
+- Still genuinely open: item 1 (Pareto/trust at scale), item 4 (deep
+  Pareto + feedback-control comparators), items 7–11 (belief calibration,
+  IPW rerun, full-posterior EIG, drift-delay, wellbeing grounding), the
+  oracle-vs-partial half of item 3, item 15 (paper synthesis), item 18
+  (full artefact regeneration), and frontend component/e2e tests.
+  These need dedicated studies, not code edits; no result is claimed here.
+
 ## Consolidation (this change)
 Single codebase now: `environment/` is the only simulation/RL package
 (research modules flattened from the former `environment/research/`),

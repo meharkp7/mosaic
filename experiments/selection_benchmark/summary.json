@@ -1,0 +1,496 @@
+{
+  "steps": 10240,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "scenarios": {
+    "B1_stationary": {
+      "heuristic": {
+        "val_engagement": 1.6320955768227576,
+        "val_trust": 0.21611268097592254,
+        "test_engagement": 1.2120673462748528,
+        "test_trust": 0.141000586427532
+      },
+      "variants": {
+        "selected": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 7680,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 1.0807453442364932,
+              "final_collapsed": false,
+              "test_engagement": 0.9866335105150938,
+              "test_trust": 0.08893345450996835
+            },
+            {
+              "seed": 1,
+              "selected_step": 5120,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.2693755440413952,
+              "final_collapsed": false,
+              "test_engagement": 0.7375987447798252,
+              "test_trust": 0.3628299027095392
+            },
+            {
+              "seed": 2,
+              "selected_step": 7680,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.620323096960783,
+              "final_collapsed": false,
+              "test_engagement": 0.6019729293882847,
+              "test_trust": 0.15742060681176465
+            }
+          ],
+          "test_engagement_mean": 0.7754017282277346,
+          "test_trust_mean": 0.2030613213437574,
+          "eng_diff_vs_heuristic": -0.4366656180471182,
+          "final_collapsed_seeds": 0
+        },
+        "selected_trustfloor": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 5120,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 1.0807453442364932,
+              "final_collapsed": false,
+              "test_engagement": 0.5667638421058655,
+              "test_trust": 0.28363746844385285
+            },
+            {
+              "seed": 1,
+              "selected_step": 5120,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 0.2693755440413952,
+              "final_collapsed": false,
+              "test_engagement": 0.7375987447798252,
+              "test_trust": 0.3628299027095392
+            },
+            {
+              "seed": 2,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 0.620323096960783,
+              "final_collapsed": false,
+              "test_engagement": 0.5767741791903973,
+              "test_trust": 0.271905562838047
+            }
+          ],
+          "test_engagement_mean": 0.6270455886920293,
+          "test_trust_mean": 0.3061243113304797,
+          "eng_diff_vs_heuristic": -0.5850217575828235,
+          "final_collapsed_seeds": 0
+        }
+      }
+    },
+    "B2_heterogeneous": {
+      "heuristic": {
+        "val_engagement": 1.0454778540879488,
+        "val_trust": 0.14053574620117915,
+        "test_engagement": 0.7837497077882289,
+        "test_trust": 0.10217693741746656
+      },
+      "variants": {
+        "selected": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 5120,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.9279692381620407,
+              "final_collapsed": false,
+              "test_engagement": 0.9451512638479471,
+              "test_trust": 0.08464962341274
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.9018786448985339,
+              "final_collapsed": false,
+              "test_engagement": 0.7820461979135871,
+              "test_trust": 0.03299662034092465
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.6430450867861509,
+              "final_collapsed": false,
+              "test_engagement": 0.5795205444097519,
+              "test_trust": 0.011036502041229208
+            }
+          ],
+          "test_engagement_mean": 0.7689060020570954,
+          "test_trust_mean": 0.042894248598297956,
+          "eng_diff_vs_heuristic": -0.01484370573113362,
+          "final_collapsed_seeds": 0
+        },
+        "selected_trustfloor": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 5120,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.9279692381620407,
+              "final_collapsed": false,
+              "test_engagement": 0.9451512638479471,
+              "test_trust": 0.08464962341274
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.9018786448985339,
+              "final_collapsed": false,
+              "test_engagement": 0.7820461979135871,
+              "test_trust": 0.03299662034092465
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.6430450867861509,
+              "final_collapsed": false,
+              "test_engagement": 0.5795205444097519,
+              "test_trust": 0.011036502041229208
+            }
+          ],
+          "test_engagement_mean": 0.7689060020570954,
+          "test_trust_mean": 0.042894248598297956,
+          "eng_diff_vs_heuristic": -0.01484370573113362,
+          "final_collapsed_seeds": 0
+        }
+      }
+    },
+    "B3_drift": {
+      "heuristic": {
+        "val_engagement": 0.8862895682454109,
+        "val_trust": 0.1338800377281266,
+        "test_engagement": 0.7877757443115115,
+        "test_trust": 0.09965393552237213
+      },
+      "variants": {
+        "selected": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.769634485244751,
+              "final_collapsed": false,
+              "test_engagement": 0.8775844752788544,
+              "test_trust": 0.024654601366868097
+            },
+            {
+              "seed": 1,
+              "selected_step": 7680,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.6165448106825352,
+              "test_trust": 0.25433546748191865
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.8743889141827822,
+              "final_collapsed": false,
+              "test_engagement": 0.771708593890071,
+              "test_trust": 0.10294696613617257
+            }
+          ],
+          "test_engagement_mean": 0.7552792932838202,
+          "test_trust_mean": 0.12731234499498645,
+          "eng_diff_vs_heuristic": -0.032496451027691366,
+          "final_collapsed_seeds": 1
+        },
+        "selected_trustfloor": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.769634485244751,
+              "final_collapsed": false,
+              "test_engagement": 0.8775844752788544,
+              "test_trust": 0.024654601366868097
+            },
+            {
+              "seed": 1,
+              "selected_step": 7680,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.6165448106825352,
+              "test_trust": 0.25433546748191865
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.8743889141827822,
+              "final_collapsed": false,
+              "test_engagement": 0.771708593890071,
+              "test_trust": 0.10294696613617257
+            }
+          ],
+          "test_engagement_mean": 0.7552792932838202,
+          "test_trust_mean": 0.12731234499498645,
+          "eng_diff_vs_heuristic": -0.032496451027691366,
+          "final_collapsed_seeds": 1
+        }
+      }
+    },
+    "B4_partial": {
+      "heuristic": {
+        "val_engagement": 1.0454778540879488,
+        "val_trust": 0.14053574620117915,
+        "test_engagement": 0.7837497077882289,
+        "test_trust": 0.10217693741746656
+      },
+      "variants": {
+        "selected": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.8006260015070439,
+              "final_collapsed": false,
+              "test_engagement": 0.6646401911973954,
+              "test_trust": 0.08107869483106521
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 1.0452053718268872,
+              "final_collapsed": false,
+              "test_engagement": 0.9219499826431274,
+              "test_trust": 0.026985568257355978
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.12650645151734352,
+              "test_trust": 0.9017797134789152
+            }
+          ],
+          "test_engagement_mean": 0.5710322084526221,
+          "test_trust_mean": 0.3366146588557788,
+          "eng_diff_vs_heuristic": -0.21271749933560688,
+          "final_collapsed_seeds": 1
+        },
+        "selected_trustfloor": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.8006260015070439,
+              "final_collapsed": false,
+              "test_engagement": 0.6646401911973954,
+              "test_trust": 0.08107869483106521
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 1.0452053718268872,
+              "final_collapsed": false,
+              "test_engagement": 0.9219499826431274,
+              "test_trust": 0.026985568257355978
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.12650645151734352,
+              "test_trust": 0.9017797134789152
+            }
+          ],
+          "test_engagement_mean": 0.5710322084526221,
+          "test_trust_mean": 0.3366146588557788,
+          "eng_diff_vs_heuristic": -0.21271749933560688,
+          "final_collapsed_seeds": 1
+        }
+      }
+    },
+    "B5_shift": {
+      "heuristic": {
+        "val_engagement": 1.0454778540879488,
+        "val_trust": 0.14053574620117915,
+        "test_engagement": 0.7837497077882289,
+        "test_trust": 0.10217693741746656
+      },
+      "variants": {
+        "selected": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.8006260015070439,
+              "final_collapsed": false,
+              "test_engagement": 0.6646401911973954,
+              "test_trust": 0.08107869483106521
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 1.0452053718268872,
+              "final_collapsed": false,
+              "test_engagement": 0.9219499826431274,
+              "test_trust": 0.026985568257355978
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": null,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.12650645151734352,
+              "test_trust": 0.9017797134789152
+            }
+          ],
+          "test_engagement_mean": 0.5710322084526221,
+          "test_trust_mean": 0.3366146588557788,
+          "eng_diff_vs_heuristic": -0.21271749933560688,
+          "final_collapsed_seeds": 1
+        },
+        "selected_trustfloor": {
+          "per_seed": [
+            {
+              "seed": 0,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 0.8006260015070439,
+              "final_collapsed": false,
+              "test_engagement": 0.6646401911973954,
+              "test_trust": 0.08107869483106521
+            },
+            {
+              "seed": 1,
+              "selected_step": 10240,
+              "feasible": true,
+              "trust_floor_met": false,
+              "final_engagement": 1.0452053718268872,
+              "final_collapsed": false,
+              "test_engagement": 0.9219499826431274,
+              "test_trust": 0.026985568257355978
+            },
+            {
+              "seed": 2,
+              "selected_step": 2560,
+              "feasible": true,
+              "trust_floor_met": true,
+              "final_engagement": 0.0,
+              "final_collapsed": true,
+              "test_engagement": 0.12650645151734352,
+              "test_trust": 0.9017797134789152
+            }
+          ],
+          "test_engagement_mean": 0.5710322084526221,
+          "test_trust_mean": 0.3366146588557788,
+          "eng_diff_vs_heuristic": -0.21271749933560688,
+          "final_collapsed_seeds": 1
+        }
+      }
+    }
+  },
+  "family_holm": {
+    "B1_stationary:selected": {
+      "p_raw": 0.0030831705861217628,
+      "p_holm": 0.027748535275095864,
+      "eng_diff": -0.4366656180471182
+    },
+    "B1_stationary:selected_trustfloor": {
+      "p_raw": 5.567364796302559e-05,
+      "p_holm": 0.0005567364796302559,
+      "eng_diff": -0.5850217575828235
+    },
+    "B2_heterogeneous:selected": {
+      "p_raw": 0.8807904433513256,
+      "p_holm": 1.0,
+      "eng_diff": -0.01484370573113362
+    },
+    "B2_heterogeneous:selected_trustfloor": {
+      "p_raw": 0.8807904433513256,
+      "p_holm": 1.0,
+      "eng_diff": -0.01484370573113362
+    },
+    "B3_drift:selected": {
+      "p_raw": 0.7322795784206837,
+      "p_holm": 1.0,
+      "eng_diff": -0.032496451027691366
+    },
+    "B3_drift:selected_trustfloor": {
+      "p_raw": 0.7322795784206837,
+      "p_holm": 1.0,
+      "eng_diff": -0.032496451027691366
+    },
+    "B4_partial:selected": {
+      "p_raw": 0.037673935140421125,
+      "p_holm": 0.301391481123369,
+      "eng_diff": -0.21271749933560688
+    },
+    "B4_partial:selected_trustfloor": {
+      "p_raw": 0.037673935140421125,
+      "p_holm": 0.301391481123369,
+      "eng_diff": -0.21271749933560688
+    },
+    "B5_shift:selected": {
+      "p_raw": 0.037673935140421125,
+      "p_holm": 0.301391481123369,
+      "eng_diff": -0.21271749933560688
+    },
+    "B5_shift:selected_trustfloor": {
+      "p_raw": 0.037673935140421125,
+      "p_holm": 0.301391481123369,
+      "eng_diff": -0.21271749933560688
+    }
+  },
+  "verdict": {
+    "holm_significant_engagement_wins": [],
+    "note": "paired per-episode engagement diffs vs heuristic, Holm across scenario x variant"
+  }
+}

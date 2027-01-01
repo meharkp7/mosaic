@@ -26,4 +26,4 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
       - name: Run tests with coverage
         run: |
-          pytest --cov=environment --cov-report=term-missing
+          python -m pytest --cov=environment --cov-report=term-missing

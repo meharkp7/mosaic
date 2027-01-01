@@ -1,0 +1,95 @@
+{
+  "scenario": "B2_heterogeneous",
+  "selection": {
+    "selected_step": 4096,
+    "feasible": true,
+    "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+  },
+  "records": [
+    {
+      "step": 4096,
+      "genuine_engagement": 0.9180346028879285,
+      "trust": 0.09452857877305272,
+      "worst_group": 0.7107271365821362,
+      "cost_mean": [
+        7.031373919298251,
+        0.8706867968042692,
+        0.49949608597671613,
+        0.8866571156928936
+      ],
+      "violation_rate": [
+        0.16666666666666666,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 1.0,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 8192,
+      "genuine_engagement": 0.06094228227933248,
+      "trust": 0.9472833339444849,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.047030664359529815,
+        0.02148882548014323,
+        0.002233167663992693,
+        0.008823832031339407
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.010526315789473684,
+      "collapsed": false,
+      "feasible": true,
+      "norm_violation": 0.0
+    },
+    {
+      "step": 12288,
+      "genuine_engagement": 0.0,
+      "trust": 0.9669370205388255,
+      "worst_group": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "violation_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "recommend_frac": 0.0,
+      "collapsed": true,
+      "feasible": true,
+      "norm_violation": 0.0
+    }
+  ],
+  "final": {
+    "step": 12288,
+    "engagement": 0.0,
+    "trust": 0.9669370205388255,
+    "collapsed": true
+  },
+  "best_validation": {
+    "step": 4096,
+    "engagement": 0.9180346028879285,
+    "trust": 0.09452857877305272,
+    "collapsed": false
+  },
+  "collapse_rate_checkpoints": 0.3333333333333333,
+  "reference_budgets": [
+    12.0,
+    3.0,
+    3.0,
+    2.0
+  ]
+}

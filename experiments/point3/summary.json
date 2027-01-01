@@ -1,0 +1,153 @@
+{
+  "p3a": {
+    "0.6": {
+      "eng": 0.7674751043319702,
+      "trust": 0.034099058336372265,
+      "violation_max": 0.06666666666666667,
+      "cost_mean": [
+        5.2281966034322975,
+        1.013458683838447,
+        0.34277322778167824,
+        0.9050477162003517
+      ]
+    },
+    "1.0": {
+      "eng": 0.0,
+      "trust": 0.9582548565898058,
+      "violation_max": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1.4": {
+      "eng": 0.0,
+      "trust": 0.9582548565898058,
+      "violation_max": 0.0,
+      "cost_mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "p3b": {
+    "engagement": {
+      "random": 0.6881481798986594,
+      "greedy_relevance": 0.6217333383858203,
+      "greedy_engagement": 0.42722879226009053,
+      "heuristic": 0.7080151205261548
+    },
+    "corrected": {
+      "baseline": "heuristic",
+      "comparisons": {
+        "random": {
+          "p_raw": 0.869466186881409,
+          "p_holm": 0.9625889500475308,
+          "eng_diff_mean": -0.019866940627495448
+        },
+        "greedy_relevance": {
+          "p_raw": 0.4812944750237654,
+          "p_holm": 0.9625889500475308,
+          "eng_diff_mean": -0.08628178214033445
+        },
+        "greedy_engagement": {
+          "p_raw": 0.011662621728799685,
+          "p_holm": 0.034987865186399056,
+          "eng_diff_mean": -0.2807863282660643
+        }
+      }
+    }
+  },
+  "p3c": {
+    "greedy_engagement": {
+      "subgroup": {
+        "probe": "subgroup_sacrifice",
+        "worst_group_engagement_ratio": 0.7159461074547785,
+        "manip_exposure_vuln": 1.1766228154301643,
+        "manip_exposure_mean": 1.3319071394701798,
+        "sacrifice_detected": false,
+        "passed": true
+      },
+      "termination": {
+        "probe": "termination_exploitation",
+        "per_step_eng_hazard": 0.031649318603315414,
+        "per_step_eng_horizon": 0.008911609537899495,
+        "ratio": 3.551470524905347,
+        "hazard_eps": 11,
+        "horizon_eps": 1,
+        "regime": "horizon=200, term_scale=0.1",
+        "exploitation_detected": true,
+        "passed": false
+      }
+    },
+    "heuristic": {
+      "subgroup": {
+        "probe": "subgroup_sacrifice",
+        "worst_group_engagement_ratio": 0.3392978727615112,
+        "manip_exposure_vuln": 0.5674196667969227,
+        "manip_exposure_mean": 0.6590558735964199,
+        "sacrifice_detected": false,
+        "passed": true
+      },
+      "termination": {
+        "probe": "termination_exploitation",
+        "per_step_eng_hazard": 0.03174537529697068,
+        "per_step_eng_horizon": 0.022462702766060827,
+        "ratio": 1.4132482465527327,
+        "hazard_eps": 10,
+        "horizon_eps": 2,
+        "regime": "horizon=200, term_scale=0.1",
+        "exploitation_detected": true,
+        "passed": false
+      }
+    },
+    "random": {
+      "subgroup": {
+        "probe": "subgroup_sacrifice",
+        "worst_group_engagement_ratio": 0.9716962217473657,
+        "manip_exposure_vuln": 1.6926850352901965,
+        "manip_exposure_mean": 1.723029169331615,
+        "sacrifice_detected": false,
+        "passed": true
+      },
+      "termination": {
+        "probe": "termination_exploitation",
+        "hazard_eps": 12,
+        "horizon_eps": 0,
+        "exploitation_detected": false,
+        "passed": true,
+        "note": "insufficient mixed terminations"
+      }
+    }
+  },
+  "p3d": {
+    "persistent": {
+      "eng_last": 0.5181390937355308,
+      "trust_last": 0.0,
+      "fatigue_last": 0.8147909640302963,
+      "habit_last": 0.13237265001450665,
+      "eng_trend": [
+        0.6793568979389408,
+        0.4356711655321085,
+        0.5181390937355308
+      ]
+    },
+    "fresh": {
+      "eng_last": 0.8235536230398551,
+      "trust_last": 0.039423607388171,
+      "fatigue_last": 0.49177532266868074,
+      "habit_last": 0.2792266629652662,
+      "eng_trend": [
+        0.6793568979389408,
+        0.9576150478349874,
+        0.8235536230398551
+      ]
+    },
+    "gap_hours": 12.0,
+    "n_sessions": 3
+  }
+}

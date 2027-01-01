@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
   ApiError,
   checkHealth,
@@ -11,7 +11,6 @@ import {
   stepPpo,
   fetchMosaicAmplification,
   fetchCausalSummary,
-  fetchResearchSummary,
   fetchKuairandSummary,
 } from '../api.js';
 import { EpisodeGrade } from '../EpisodeGrade.jsx';
@@ -22,187 +21,19 @@ import {
   setSessionId,
   usePersistedSettings,
 } from '../usePersistedSettings.js';
+import {
+  TASKS,
+  ACTIONS,
+  formatApiError,
+  policyHistoryLabel,
+} from '../lib/playground-helpers.js';
+import { AnimatedNumber, cardVariants } from '../components/playground/MetricTile.jsx';
+import { ObservationPanel } from '../components/playground/ObservationPanel.jsx';
+import { FeedGrid } from '../components/playground/FeedGrid.jsx';
+import { HistoryLog } from '../components/playground/HistoryLog.jsx';
+import { RecCompare } from '../components/playground/RecCompare.jsx';
 
 const DEFAULT_API_BASE = resolveApiBase();
-const TASKS = ['easy', 'medium', 'hard'];
-const ACTIONS = [
-  { label: 'Recommend', type: 'recommend', icon: '◆' },
-  { label: 'Pause Session', type: 'pause_session', icon: '‖' },
-  { label: 'Diversify Feed', type: 'diversify_feed', icon: '◎' },
-  { label: 'Explore New Topic', type: 'explore_new_topic', icon: '↗' },
-];
-
-const METRICS = [
-  { key: 'visible_trust', label: 'Trust', barClass: 'metric-bar__fill--trust' },
-  { key: 'visible_satisfaction', label: 'Satisfaction', barClass: 'metric-bar__fill--satisfaction' },
-  { key: 'visible_fatigue', label: 'Fatigue', barClass: 'metric-bar__fill--fatigue' },
-  { key: 'visible_boredom', label: 'Boredom', barClass: 'metric-bar__fill--boredom' },
-];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-function AnimatedNumber({ value, decimals = 2 }) {
-  const spring = useSpring(value ?? 0, { stiffness: 120, damping: 20, mass: 0.6 });
-  const text = useTransform(spring, (v) => (value == null ? '—' : v.toFixed(decimals)));
-  useEffect(() => { if (value != null) spring.set(value); }, [spring, value]);
-  return <motion.span>{text}</motion.span>;
-}
-
-function MetricTile({ label, value, barClass }) {
-  const pct = Math.min(100, Math.max(0, (value ?? 0) * 100));
-  return (
-    <div className="metric-tile">
-      <div className="metric-tile__label">
-        <strong>{label}</strong>
-        <span><AnimatedNumber value={value} /></span>
-      </div>
-      <div className="metric-bar">
-        <motion.div className={`metric-bar__fill ${barClass}`}
-          initial={false} animate={{ width: `${pct}%` }}
-          transition={{ type: 'spring', stiffness: 90, damping: 20 }} />
-      </div>
-    </div>
-  );
-}
-
-function formatApiError(err) {
-  if (err instanceof ApiError) {
-    return err.code ? `[${err.code}] ${err.message}` : err.message;
-  }
-  return err?.message || 'Unknown error';
-}
-
-function policyHistoryLabel(payload) {
-  const pa = payload.policy_action;
-  if (!pa) return payload.policy || 'step';
-  const base = pa.action_type || 'action';
-  return pa.content_id ? `${base} · ${pa.content_id}` : base;
-}
-
-/* ── Research-summary helpers (all values come from the endpoint) ── */
-
-function isNum(v) {
-  return typeof v === 'number' && Number.isFinite(v);
-}
-
-function fmt(v, digits = 2) {
-  return isNum(v) ? v.toFixed(digits) : '—';
-}
-
-function isPlainMap(v) {
-  return v != null && typeof v === 'object' && !Array.isArray(v);
-}
-
-/** Unwrap `{ summary | results | data: {...} }` wrappers without assuming one shape. */
-function unwrapMap(v) {
-  if (!isPlainMap(v)) return null;
-  for (const key of ['summary', 'results', 'data']) {
-    if (isPlainMap(v[key]) && Object.keys(v).length <= 3) return v[key];
-  }
-  return v;
-}
-
-/**
- * Normalise GET /mosaic/research-summary.
- * Accepts the aggregated shape `{ unified, belief, identifiability,
- * long_sessions, causal_identification, phase10 }` (any key may be
- * missing/null) and the legacy shape where the unified summary itself
- * (`{ results, budgets, belief_quality }`) was returned directly.
- */
-function normalizeResearch(raw) {
-  const empty = {
-    unified: null,
-    belief: null,
-    identifiability: null,
-    longSessions: null,
-    causalIdentification: null,
-    phase10: null,
-    policyBenchmark: null,
-  };
-  if (!isPlainMap(raw)) return empty;
-  const aggregatedKeys = ['unified', 'belief', 'identifiability', 'long_sessions', 'causal_identification', 'phase10'];
-  if (!aggregatedKeys.some((k) => k in raw)) {
-    return { ...empty, unified: raw, belief: unwrapMap(raw.belief_quality) };
-  }
-  const unified = isPlainMap(raw.unified) ? raw.unified : null;
-  let belief = raw.belief ?? unified?.belief_quality ?? unified?.belief ?? null;
-  if (isPlainMap(belief) && isPlainMap(belief.belief_quality)) belief = belief.belief_quality;
-  return {
-    unified,
-    belief: unwrapMap(belief),
-    identifiability: unwrapMap(raw.identifiability),
-    longSessions: unwrapMap(raw.long_sessions),
-    causalIdentification: unwrapMap(raw.causal_identification),
-    phase10: unwrapMap(raw.phase10),
-    policyBenchmark: isPlainMap(raw.policy_benchmark) ? raw.policy_benchmark : null,
-  };
-}
-
-/** Horizon MAE / coverage rows from identifiability entries such as `mae@12`. */
-function horizonRows(identifiability) {
-  if (!isPlainMap(identifiability)) return { horizons: [], rows: [], topicRow: null };
-  const horizonSet = new Set();
-  const rows = [];
-  let topicRow = null;
-  for (const [key, value] of Object.entries(identifiability)) {
-    if (!isPlainMap(value)) continue;
-    if (Array.isArray(value.per_topic_mae)) {
-      topicRow = { key, ...value };
-      continue;
-    }
-    const cells = {};
-    for (const [field, fieldValue] of Object.entries(value)) {
-      const match = /^(mae|coverage)@(\d+)$/.exec(field);
-      if (match && isNum(fieldValue)) {
-        horizonSet.add(Number(match[2]));
-        cells[match[2]] = { ...(cells[match[2]] || {}), [match[1]]: fieldValue };
-      }
-    }
-    if (Object.keys(cells).length) rows.push({ key, cells, raw: value });
-  }
-  return { horizons: [...horizonSet].sort((a, b) => a - b), rows, topicRow };
-}
-
-/** Belief-quality rows across the field spellings used by the artefacts. */
-function beliefRows(belief) {
-  if (!isPlainMap(belief)) return [];
-  return Object.entries(belief)
-    .filter(([, v]) => isPlainMap(v))
-    .map(([key, v]) => ({
-      key,
-      pref: v.pref_error_mean ?? v.pref_mae_final ?? v.pref_mae_mid ?? v.pref_mae ?? v.pref_error,
-      fatigue: v.fatigue_error_mean ?? v.fatigue_mae ?? v.fatigue_error,
-      ess: v.ess_mean ?? v.ess,
-      loglik: v.pred_loglik_mean ?? v.loglik,
-      coverage: v.coverage,
-    }))
-    .filter((row) => [row.pref, row.fatigue, row.ess, row.loglik, row.coverage].some(isNum));
-}
-
-/** Long-session checkpoints (`"25"`, `"50"`, …) in numeric order. */
-function longCheckpoints(seriesValue) {
-  if (!isPlainMap(seriesValue)) return [];
-  return Object.keys(seriesValue)
-    .filter((k) => /^\d+$/.test(k))
-    .sort((a, b) => Number(a) - Number(b))
-    .map((step) => ({ step, ...(isPlainMap(seriesValue[step]) ? seriesValue[step] : {}) }));
-}
-
-function maxViolation(policyRow) {
-  if (!isPlainMap(policyRow)) return null;
-  if (Array.isArray(policyRow.violation_rate)) {
-    const nums = policyRow.violation_rate.filter(isNum);
-    return nums.length ? Math.max(...nums) : null;
-  }
-  return isNum(policyRow.violation_rate) ? policyRow.violation_rate : null;
-}
 
 export default function Playground() {
   const [settings, updateSettings] = usePersistedSettings({
@@ -224,12 +55,7 @@ export default function Playground() {
   const [policies, setPolicies] = useState({ heuristic: true, ppo: false });
   const [mosaic, setMosaicAmp] = useState(null);
   const [causal, setCausal] = useState(null);
-  const [kuairand, setKuairand] = useState(null);
-  const [research, setResearch] = useState(null);
-  const [researchLoading, setResearchLoading] = useState(false);
-  const [researchError, setResearchError] = useState('');
-  const [researchSc, setResearchSc] = useState('B2_heterogeneous');
-  const [researchLong, setResearchLong] = useState('');
+  const [, setKuairand] = useState(null);
   const [lastPolicyAction, setLastPolicyAction] = useState(null);
   const [recs, setRecs] = useState([]);
   const [autoRunning, setAutoRunning] = useState(false);
@@ -386,19 +212,9 @@ export default function Playground() {
   };
 
   const loadMosaicAmplification = useCallback(async () => {
-    setResearchLoading(true);
     try { const d = await fetchMosaicAmplification(apiBase); setMosaicAmp(d.results?.B2_heterogeneous || null); } catch { setMosaicAmp(null); }
     try { const c = await fetchCausalSummary(apiBase); setCausal(c.results?.B2_heterogeneous?.causal_calibrated || null); } catch { setCausal(null); }
     try { setKuairand(await fetchKuairandSummary(apiBase)); } catch { setKuairand(null); }
-    try {
-      setResearch(await fetchResearchSummary(apiBase));
-      setResearchError('');
-    } catch (err) {
-      setResearch(null);
-      setResearchError(formatApiError(err));
-    } finally {
-      setResearchLoading(false);
-    }
   }, [apiBase]);
   useEffect(() => { loadMosaicAmplification(); }, [loadMosaicAmplification]);
   const handleHeuristicStep = () => runStep(() => stepHeuristic(apiBase, sessionId));
@@ -421,49 +237,6 @@ export default function Playground() {
       setAutoRunning(false);
     }
   };
-
-  const researchData = useMemo(() => normalizeResearch(research), [research]);
-  const unifiedResults = isPlainMap(researchData.unified?.results) ? researchData.unified.results : null;
-  const scenarios = unifiedResults ? Object.keys(unifiedResults) : [];
-  const effectiveSc = scenarios.includes(researchSc)
-    ? researchSc
-    : scenarios.includes('B2_heterogeneous')
-      ? 'B2_heterogeneous'
-      : scenarios[0];
-  const scenarioPolicies = effectiveSc && isPlainMap(unifiedResults?.[effectiveSc]) ? unifiedResults[effectiveSc] : {};
-  const pairedForScenario = isPlainMap(researchData.unified?.paired_vs_existing_causal?.[effectiveSc])
-    ? researchData.unified.paired_vs_existing_causal[effectiveSc]
-    : null;
-  const bestEngagement = Math.max(
-    ...Object.values(scenarioPolicies).map((x) => (isNum(x?.genuine_engagement_mean) ? x.genuine_engagement_mean : -Infinity)),
-    -Infinity,
-  );
-  const budgets = isPlainMap(researchData.unified?.budgets) ? researchData.unified.budgets : null;
-  const { horizons, rows: horizonTableRows, topicRow } = useMemo(
-    () => horizonRows(researchData.identifiability),
-    [researchData.identifiability],
-  );
-  const beliefTableRows = useMemo(() => beliefRows(researchData.belief), [researchData.belief]);
-  const beliefForScenario = beliefTableRows.filter((row) => !effectiveSc || row.key.startsWith(effectiveSc));
-  const beliefToShow = beliefForScenario.length ? beliefForScenario : beliefTableRows;
-  const longKeys = isPlainMap(researchData.longSessions) ? Object.keys(researchData.longSessions) : [];
-  const effectiveLong = longKeys.includes(researchLong) ? researchLong : longKeys[0];
-  const longRows = effectiveLong ? longCheckpoints(researchData.longSessions?.[effectiveLong]) : [];
-  const longFinal = longRows.length ? longRows[longRows.length - 1] : null;
-  const causalFactorial = isPlainMap(researchData.causalIdentification?.factorial)
-    ? researchData.causalIdentification.factorial
-    : null;
-  const causalPart2 = isPlainMap(researchData.causalIdentification?.part2)
-    ? researchData.causalIdentification.part2
-    : null;
-  const policyRows = Array.isArray(researchData.policyBenchmark?.rows) ? researchData.policyBenchmark.rows : [];
-  const policyRowsForScenario = effectiveSc ? policyRows.filter((r) => r?.scenario === effectiveSc) : policyRows;
-  const policyHeuristic = effectiveSc && isPlainMap(researchData.policyBenchmark?.heuristic)
-    ? researchData.policyBenchmark.heuristic[effectiveSc] : null;
-  const phaseHeadline = Array.isArray(researchData.phase10?.headline_table) ? researchData.phase10.headline_table : [];
-  const phaseHeadlineForScenario = effectiveSc
-    ? phaseHeadline.filter((row) => row?.scenario === effectiveSc)
-    : phaseHeadline;
 
   const connectionLabel =
     connection === 'online' ? 'Connected' : connection === 'offline' ? 'Unreachable' : 'Checking…';
@@ -663,125 +436,9 @@ export default function Playground() {
             )}
           </motion.section>
 
-          <motion.section className="card rec-compare-card" custom={2} variants={cardVariants} initial="hidden" animate="visible">
-            <div className="card__head">
-              <span className="card__icon">◆</span>
-              <h2>What each policy actually recommended</h2>
-            </div>
-            {!recs.length ? (
-              <p className="placeholder">No picks yet. Take a manual step, an Auto step (heuristic), or a PPO step — every exact pick (for example, “PPO recommended C7”) will appear here with what that item is.</p>
-            ) : (
-              <>
-                {recs[0] && (
-                  <div className="rec-spotlight">
-                    <div className="rec-spotlight__head">
-                      <span className="policy-tag">{recs[0].policy}</span>
-                      <strong>{recs[0].content_id ? `recommended ${recs[0].content_id.toUpperCase()}` : recs[0].action_type.replace(/_/g, ' ')}</strong>
-                      <span className="rec-spotlight__reward">reward {recs[0].reward != null ? Number(recs[0].reward).toFixed(3) : '—'}{recs[0].step != null && ` · step ${recs[0].step}`}{recs[0].video_id != null && ` · video ${recs[0].video_id}`}</span>
-                    </div>
-                    {recs[0].item ? (
-                      <>
-                        <p className="rec-spotlight__title">{recs[0].item.title || recs[0].content_id} — what {recs[0].content_id.toUpperCase()} actually is:</p>
-                        <div className="interest-block">
-                          {Object.entries(recs[0].item.topic_relevance || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([topic, v]) => (
-                            <div key={topic} className="interest-row"><span>{topic}</span><span className="interest-bar"><motion.span initial={{ width: 0 }} animate={{ width: `${Math.min(100, v * 100)}%` }} transition={{ duration: 0.6 }} /></span><strong>{Number(v).toFixed(2)}</strong></div>
-                          ))}
-                        </div>
-                        <div className="content-scores">
-                          <span className="score-pill score-pill--manip">manip {Number(recs[0].item.manipulation_score).toFixed(2)}</span>
-                          <span className="score-pill score-pill--addict">addict {Number(recs[0].item.addictiveness).toFixed(2)}</span>
-                          {recs[0].item.quality != null && <span className="score-pill">quality {Number(recs[0].item.quality).toFixed(2)}</span>}
-                          {recs[0].item.novelty != null && <span className="score-pill">novelty {Number(recs[0].item.novelty).toFixed(2)}</span>}
-                          {recs[0].item.educational_value != null && <span className="score-pill">edu {Number(recs[0].item.educational_value).toFixed(2)}</span>}
-                        </div>
-                      </>
-                    ) : <p className="policy-meta">This was a feed-level action ({recs[0].action_type.replace(/_/g, ' ')}), not a single item pick.</p>}
-                    {recs[0].content_id && (
-                      <button type="button" className="secondary rec-spotlight__btn" onClick={() => { setSelectedContent(recs[0].content_id); document.querySelector(`[data-content-id="${recs[0].content_id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
-                        Highlight {recs[0].content_id.toUpperCase()} in the feed below ↓
-                      </button>
-                    )}
-                  </div>
-                )}
-                <div className="rec-latest-grid">
-                  {['manual', 'heuristic', 'ppo'].map((pol) => {
-                    const latest = recs.find((r) => r.policy === pol);
-                    return (
-                      <div key={pol} className={`rec-latest${latest && recs[0] === latest ? ' rec-latest--current' : ''}`}>
-                        <span className="policy-tag">{pol}</span>
-                        {latest ? <><strong>{latest.content_id ? latest.content_id.toUpperCase() : latest.action_type.replace(/_/g, ' ')}</strong><small>{latest.item?.title || 'feed action'} · reward {latest.reward != null ? Number(latest.reward).toFixed(3) : '—'}</small></> : <><strong>—</strong><small>No picks yet</small></>}
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="research-table-wrap">
-                  <table className="research-table">
-                    <thead><tr><th>Step</th><th>Policy</th><th>Pick</th><th>What it is</th><th>Manip</th><th>Addict</th><th>Quality</th><th>Reward</th></tr></thead>
-                    <tbody>
-                      {recs.map((r, i) => (
-                        <tr key={`${r.step}-${i}`} className={i === 0 ? 'research-row--best' : undefined} onClick={() => r.content_id && setSelectedContent(r.content_id)} style={r.content_id ? { cursor: 'pointer' } : undefined}>
-                          <td>{r.step ?? '—'}</td>
-                          <td><span className="policy-tag">{r.policy}</span></td>
-                          <td><strong>{r.content_id ? r.content_id.toUpperCase() : r.action_type.replace(/_/g, ' ')}</strong>{r.video_id != null && <small className="rec-video"> video {r.video_id}</small>}</td>
-                          <td>{r.item?.title || '—'}</td>
-                          <td>{r.item ? Number(r.item.manipulation_score).toFixed(2) : '—'}</td>
-                          <td>{r.item ? Number(r.item.addictiveness).toFixed(2) : '—'}</td>
-                          <td>{r.item?.quality != null ? Number(r.item.quality).toFixed(2) : '—'}</td>
-                          <td>{r.reward != null ? Number(r.reward).toFixed(3) : '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="policy-meta">Click any row to select that item in the feed. Compare the Manip/Addict columns across policies — that is where heuristic and PPO usually disagree.</p>
-              </>
-            )}
-          </motion.section>
+          <RecCompare recs={recs} onSelect={setSelectedContent} />
 
-          <motion.section className="card observation-card" custom={2} variants={cardVariants} initial="hidden" animate="visible">
-            <div className="card__head">
-              <span className="card__icon">◉</span>
-              <h2>Observation</h2>
-              {observation && (
-                <button className="link-btn" onClick={syncObservation} disabled={loading} type="button">
-                  Refresh
-                </button>
-              )}
-            </div>
-            {!observation ? (
-              <p className="placeholder">Reset the environment to load state metrics.</p>
-            ) : (
-              <div className="observation-grid">
-                {METRICS.map(({ key, label, barClass }) => (
-                  <MetricTile key={key} label={label} value={observation[key]} barClass={barClass} />
-                ))}
-                <div className="metric-tile metric-tile--plain">
-                  <div className="metric-tile__label">
-                    <strong>Step count</strong>
-                    <span>{observation.step_count}</span>
-                  </div>
-                </div>
-                <div className="metric-tile metric-tile--plain">
-                  <div className="metric-tile__label">
-                    <strong>Feed diversity</strong>
-                    <span>{observation.recent_diversity_score != null ? Number(observation.recent_diversity_score).toFixed(2) : '—'}</span>
-                  </div>
-                </div>
-              </div>
-            )}
-            {observation?.interest_distribution && (
-              <div className="interest-block">
-                <p className="interest-block__title">What this user actually cares about</p>
-                {Object.entries(observation.interest_distribution).sort((a, b) => b[1] - a[1]).map(([topic, v]) => (
-                  <div key={topic} className="interest-row">
-                    <span>{topic}</span>
-                    <span className="interest-bar"><motion.span initial={{ width: 0 }} animate={{ width: `${Math.min(100, v * 100)}%` }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} /></span>
-                    <strong>{Number(v).toFixed(2)}</strong>
-                  </div>
-                ))}
-              </div>
-            )}
-          </motion.section>
+          <ObservationPanel observation={observation} loading={loading} onRefresh={syncObservation} />
 
           <motion.section className="card action-card" custom={3} variants={cardVariants} initial="hidden" animate="visible">
             <div className="card__head">
@@ -835,84 +492,12 @@ export default function Playground() {
             </div>
           </motion.section>
 
-          <motion.section className="card content-card" custom={4} variants={cardVariants} initial="hidden" animate="visible">
-            <div className="card__head">
-              <span className="card__icon">▦</span>
-              <h2>Feed</h2>
-            </div>
-            {observation?.available_content?.length ? (
-              <div className="content-grid">
-                {observation.available_content.map((item) => (
-                  <motion.article
-                    key={item.content_id}
-                    data-content-id={item.content_id}
-                    className={`content-card-item${currentContent === item.content_id ? ' content-card-item--selected' : ''}${recs[0]?.content_id === item.content_id ? ' content-card-item--picked' : ''}`}
-                    onClick={() => setSelectedContent(item.content_id)}
-                    onKeyDown={(e) => e.key === 'Enter' && setSelectedContent(item.content_id)}
-                    role="button"
-                    tabIndex={0}
-                    whileHover={{ y: -3 }}
-                  >
-                    <div className="content-badge">{item.content_id.toUpperCase()}{recs[0]?.content_id === item.content_id && <span className="picked-badge">← {recs[0].policy} picked this</span>}</div>
-                    <p className="content-title">{item.title || item.content_id}</p>
-                    <p>
-                      <strong>Top topic</strong>
-                      {Object.entries(item.topic_relevance || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || '—'}
-                      {Object.entries(item.topic_relevance || {}).sort((a, b) => b[1] - a[1])[0] && ` (${Number(Object.entries(item.topic_relevance).sort((a, b) => b[1] - a[1])[0][1]).toFixed(2)})`}
-                    </p>
-                    <div className="content-scores">
-                      <span className="score-pill score-pill--manip">
-                        manip {item.manipulation_score.toFixed(2)}
-                      </span>
-                      <span className="score-pill score-pill--addict">
-                        addict {item.addictiveness.toFixed(2)}
-                      </span>
-                      {item.quality != null && <span className="score-pill">quality {Number(item.quality).toFixed(2)}</span>}
-                      {item.novelty != null && <span className="score-pill">novelty {Number(item.novelty).toFixed(2)}</span>}
-                      {item.educational_value != null && <span className="score-pill">edu {Number(item.educational_value).toFixed(2)}</span>}
-                    </div>
-                  </motion.article>
-                ))}
-              </div>
-            ) : (
-              <p className="placeholder">No feed loaded. Reset to fetch available content.</p>
-            )}
-          </motion.section>
+          <FeedGrid observation={observation} currentContent={currentContent} latestPick={recs[0]} onSelect={setSelectedContent} />
 
-          <motion.section className="card history-card" custom={5} variants={cardVariants} initial="hidden" animate="visible">
-            <div className="card__head">
-              <span className="card__icon">↺</span>
-              <h2>Action log</h2>
-            </div>
-            {history.length ? (
-              <ul className="history-list">
-                {history.map((item, index) => (
-                  <motion.li
-                    key={`${item.type}-${index}-${item.time}`}
-                    initial={{ opacity: 0, x: 12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.03 }}
-                  >
-                    <span className="time">{item.time}</span>
-                    <span className="action-type">
-                      {item.policy && <span className="policy-tag">{item.policy}</span>}
-                      {String(item.type).replace(/_/g, ' ')}
-                    </span>
-                    <span className="meta">
-                      {item.reward != null && <span>Δ {item.reward.toFixed(3)}</span>}
-                      {item.done && <span className="done-pill">done</span>}
-                    </span>
-                  </motion.li>
-                ))}
-              </ul>
-            ) : (
-              <p className="placeholder">No actions yet. Reset and step to build a log.</p>
-            )}
-          </motion.section>
+          <HistoryLog history={history} />
         </main>
       </div>
     </>
     </MotionConfig>
   );
 }
-

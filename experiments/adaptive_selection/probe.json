@@ -1,0 +1,61 @@
+{
+  "scenario": "B2_heterogeneous",
+  "steps": 10240,
+  "mode": "adaptive",
+  "rows": [
+    {
+      "seed": 0,
+      "secs": 3.8,
+      "final": {
+        "step": 10240,
+        "engagement": 1.0558618575334549,
+        "trust": 0.07024320257517515,
+        "collapsed": false
+      },
+      "best_validation": {
+        "step": 7680,
+        "engagement": 1.0907334681600331,
+        "trust": 0.07192690573179353,
+        "collapsed": false
+      },
+      "selection": {
+        "selected_step": 7680,
+        "feasible": true,
+        "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+      },
+      "collapse_rate_checkpoints": 0.0,
+      "selected_test_engagement": 0.8985407121479512,
+      "selected_test_trust": 0.016425276648984723
+    },
+    {
+      "seed": 1,
+      "secs": 3.4,
+      "final": {
+        "step": 10240,
+        "engagement": 0.17500129230320455,
+        "trust": 0.6387482553885881,
+        "collapsed": false
+      },
+      "best_validation": {
+        "step": 5120,
+        "engagement": 0.9684810610488057,
+        "trust": 0.07625394301683847,
+        "collapsed": false
+      },
+      "selection": {
+        "selected_step": 5120,
+        "feasible": true,
+        "rule": "max engagement among feasible; tie: trust, worst-group, earlier step"
+      },
+      "collapse_rate_checkpoints": 0.25,
+      "selected_test_engagement": 0.8492720764130354,
+      "selected_test_trust": 0.011589056745328194
+    }
+  ],
+  "heuristic_test": {
+    "engagement": 0.7837497077882289,
+    "trust": 0.10217693741746656
+  },
+  "mean_final_collapsed": 0.0,
+  "mean_selected_test_engagement": 0.8739063942804932
+}

@@ -26,9 +26,17 @@ def run_sweep(scenarios, modes, seeds, steps=20000, n_eval=20, out_root="experim
             per_seed = []
             for seed in seeds:
                 t0 = time.time()
-                tr = PPOTrainer(lambda: MosaicEnv(cfg), mode=mode, seed=seed, budget_scale=scale)
-                tr.train(total_steps=steps)
+                # Validation checkpoint selection (as in experiments.run):
+                # evaluate the best-validation snapshot, not final weights.
+                from environment.checkpointing import train_with_selection
+                tr, rep = train_with_selection(
+                    lambda s=seed, sc_=scale: PPOTrainer(lambda: MosaicEnv(cfg), mode=mode, seed=s, budget_scale=sc_),
+                    sc, total_steps=steps, interval=min(10000, max(steps // 4, 64)),
+                    n_val=10, rollout=1024)
                 res = evaluate(lambda o, e, r: tr.predict(o, e.action_masks()), sc, split=split, n_episodes=n_eval)
+                res["selected_step"] = rep["selection"]["selected_step"]
+                res["final_collapsed"] = rep["final"]["collapsed"]
+                res["best_validation_engagement"] = rep["best_validation"]["engagement"]
                 per_seed.append(_clean(res))
                 print(f"  {mode}@{scale} seed={seed} eng={res['genuine_engagement_mean']:.3f} "
                       f"trust={res['trust_final_mean']:.3f} worst={res['worst_group_engagement']:.3f} "

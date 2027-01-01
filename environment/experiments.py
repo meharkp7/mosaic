@@ -9,11 +9,24 @@ from environment.algorithms import PPOTrainer, BASELINES
 from environment.benchmark import SCENARIOS, evaluate, compare_policies
 
 
-def run(mode="lagrangian", scenario="B2_heterogeneous", steps=20000, seed=0, out_root="experiments/results"):
+def run(mode="lagrangian", scenario="B2_heterogeneous", steps=20000, seed=0, out_root="experiments/results", select=True, n_val=20):
     cfg = SCENARIOS[scenario]
     env_fn = lambda: MosaicEnv(cfg)
-    trainer = PPOTrainer(env_fn, mode=mode, seed=seed)
-    t0 = time.time(); hist = trainer.train(total_steps=steps)
+    t0 = time.time()
+    if select:
+        # Validation checkpoint selection: the saved/evaluated trainer holds
+        # the best-validation snapshot, not the final (possibly collapsed)
+        # weights. See docs/consolidation_and_remaining.md item 2.
+        from environment.checkpointing import train_with_selection
+        trainer, report = train_with_selection(
+            lambda: PPOTrainer(env_fn, mode=mode, seed=seed), scenario,
+            total_steps=steps, interval=min(10000, max(steps // 4, 64)),
+            n_val=n_val, rollout=1024)
+        hist = report["records"]
+    else:
+        trainer = PPOTrainer(env_fn, mode=mode, seed=seed)
+        report = None
+        hist = trainer.train(total_steps=steps)
     exp_id = f"{scenario}_{mode}_s{seed}_{int(t0)}"
     out = os.path.join(out_root, exp_id); os.makedirs(out, exist_ok=True)
     ckpt = os.path.join(out, "checkpoint.pt"); trainer.save(ckpt)
@@ -24,8 +37,11 @@ def run(mode="lagrangian", scenario="B2_heterogeneous", steps=20000, seed=0, out
     table = compare_policies(results)
     clean = {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in results.items()}
     json.dump({"exp_id": exp_id, "mode": mode, "scenario": scenario, "scenario_hash": cfg.hash(),
-               "seed": seed, "train_history_tail": hist[-3:], "comparison": table, "results": clean},
-              open(os.path.join(out, "metrics.json"), "w"), indent=2)
+               "seed": seed, "train_history_tail": hist[-3:], "comparison": table, "results": clean,
+               "selection": (report["selection"] if report else None),
+               "final_checkpoint": (report["final"] if report else None),
+               "best_validation": (report["best_validation"] if report else None)},
+              open(os.path.join(out, "metrics.json"), "w"), indent=2, default=float)
     with open(os.path.join(out, "summary.md"), "w") as f:
         f.write(f"# {exp_id}\n\n| policy | engagement (95% CI) | trust | worst-group | max violation |\n|---|---|---|---|---|\n")
         for k, v in table.items():

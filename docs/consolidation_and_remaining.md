@@ -1,5 +1,32 @@
 # MOSAIC — Consolidation Record & Remaining Work
 
+## Progress update (engineering + collapse fix)
+Closed since the list below was written:
+- Item 16 (session PPO serving): synthetic `/step/ppo` now trains on demand
+  (validation-selected, persisted under `experiments/session_ppo/`) instead of
+  404ing; KuaiRand checkpoint serving unchanged. See `server/main.py`
+  `_synthetic_ppo_trainer` and `tests/test_server_ppo.py`.
+- Item 17 (frontend tests): `frontend/tests/` runs on the built-in
+  `node --test` runner (research-helper units) and CI has a frontend job
+  (test + build). Component/e2e coverage is still open.
+- Item 2 (final-checkpoint collapse), engineering half: `environment/
+  experiments.py` and `environment/sweep.py` — the two training paths that
+  shipped final weights — now train via `train_with_selection`, so saved and
+  evaluated policies are best-validation snapshots and the final checkpoint
+  is always reported separately. Probe (`scripts/run_adaptive_selection_
+  probe.py`, artefact `experiments/adaptive_selection/probe.json`, B2,
+  adaptive, 10240 steps, seeds 0–1): seed 1 collapsed mid-training
+  (validation engagement 0.012 at step 2560) and its final checkpoint fell
+  to 0.175, while the selected snapshot scored 0.968 validation / 0.849
+  id_test. Mean selected id_test engagement 0.874 vs heuristic 0.784 —
+  the selected learned policy beats the heuristic on engagement in this
+  small probe (2 seeds, 10k steps; not a benchmark claim). Trust stays
+  low for every policy here (selected 0.012–0.016, heuristic 0.102), so
+  item 1 remains open on the trust/Pareto axis and at benchmark scale.
+- Runner coverage: `experiments.py` 0%→93%, `sweep.py` 0%→87%,
+  `cross_session.py` 63%→100% (`tests/test_runners.py`); Playground split
+  from 918 lines into `components/playground/*`.
+
 ## Consolidation (this change)
 Single codebase now: `environment/` is the only simulation/RL package
 (research modules flattened from the former `environment/research/`),

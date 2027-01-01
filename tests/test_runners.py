@@ -25,6 +25,11 @@ def test_experiments_run_tiny(tmp_path):
     # every baseline plus the trained mode is compared, internals stripped
     assert "heuristic" in metrics["comparison"] and "ppo" in metrics["results"]
     assert not any(k.startswith("_") for v in metrics["results"].values() for k in v)
+    # checkpoint selection ran: a snapshot was chosen and the final
+    # checkpoint is reported separately (collapse is never hidden)
+    assert metrics["selection"]["selected_step"] in (64, 128, 192, 256)
+    assert metrics["final_checkpoint"]["step"] == 256
+    assert "collapsed" in metrics["best_validation"]
 
 
 def test_sweep_run_tiny(tmp_path):
@@ -39,6 +44,9 @@ def test_sweep_run_tiny(tmp_path):
     assert "ppo@1.0" in sc["modes"]
     agg = sc["modes"]["ppo@1.0"]
     assert agg["per_seed"] and "genuine_engagement_mean" in agg
+    # sweep also evaluates the selected (not final) checkpoint per seed
+    assert agg["per_seed"][0]["selected_step"] in (64, 128, 192, 256)
+    assert "final_collapsed" in agg["per_seed"][0]
 
 
 def test_sweep_helpers():

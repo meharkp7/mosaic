@@ -97,6 +97,7 @@ class _Session:
         self.done = False
         self.last_used = time.time()
         self.rng = np.random.default_rng(0)
+        self.rewards: list = []  # per-step genuine engagement, for the episode grade
 
 
 _sessions: Dict[str, _Session] = {}
@@ -153,6 +154,7 @@ def _reset_session(sess: _Session, scenario: str, seed: Optional[int], source: s
         sess.env = MosaicEnv(SCENARIOS[scenario])
     sess.env.reset(seed=seed if seed is not None else 42)
     sess.rng = np.random.default_rng(42)
+    sess.rewards = []
     return _obs_view(sess.env, scenario)
 
 
@@ -165,12 +167,29 @@ def _step_session(sess: _Session, action_idx: int, policy=None):
         raise api_error(400, "STEP_REJECTED", f"Action {action_idx} is not available in this scenario.")
     obs, reward, term, trunc, info = sess.env.step(action_idx)
     sess.done = bool(term or trunc)
+    sess.rewards.append(float(reward))
+    # Describe the action taken so policy steps (heuristic/PPO) are legible in the UI.
+    if action_idx < N_CONTENT:
+        policy_action = {"action_type": "recommend", "content_id": f"c{action_idx}"}
+    else:
+        policy_action = {"action_type": next((k for k, v in ACTION_MAP.items() if v == action_idx), "special")}
+    out_info = {"termination_reason": info.get("termination_reason"),
+                "source": info.get("source"), "video_id": info.get("video_id"),
+                "reward_vector": [float(x) for x in info["reward_vector"]],
+                "cost_vector": [float(x) for x in info["cost_vector"]]}
+    if sess.done:
+        # README contract: final_score = 0.40*avg_engagement + 0.35*final_trust + 0.25*final_satisfaction
+        s = sess.env.state
+        avg_eng = float(np.mean(sess.rewards)) if sess.rewards else 0.0
+        out_info["episode_grade"] = {
+            "final_score": float(0.40 * avg_eng + 0.35 * float(s.trust) + 0.25 * float(s.satisfaction)),
+            "avg_engagement": avg_eng,
+            "final_trust": float(s.trust),
+            "final_satisfaction": float(s.satisfaction),
+        }
     return {"observation": _obs_view(sess.env, sess.scenario), "reward": float(reward),
-            "done": sess.done, "info": {"termination_reason": info.get("termination_reason"),
-                                        "source": info.get("source"), "video_id": info.get("video_id"),
-                                        "reward_vector": [float(x) for x in info["reward_vector"]],
-                                        "cost_vector": [float(x) for x in info["cost_vector"]]},
-            "policy": policy}
+            "done": sess.done, "info": out_info,
+            "policy": policy, "policy_action": policy_action}
 
 
 @app.get("/health")

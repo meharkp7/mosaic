@@ -1,0 +1,72 @@
+{
+  "item3_oracle_vs_partial": {
+    "scorer": {
+      "B1_stationary": {
+        "engagement": 0.6211717220926635,
+        "trust": 0.3299867685156791
+      },
+      "B2_heterogeneous": {
+        "engagement": 0.9132967923505952,
+        "trust": 0.14007118329646773
+      },
+      "B4_partial": {
+        "engagement": 0.8230183017114404,
+        "trust": 0.10910091271260482
+      }
+    },
+    "recurrent": {
+      "B1_stationary": {
+        "engagement": 0.8121070557782964,
+        "trust": 0.11693116525387628
+      },
+      "B2_heterogeneous": {
+        "engagement": 0.9146390708915105,
+        "trust": 0.031999281976699115
+      },
+      "B4_partial": {
+        "engagement": 1.094250627006043,
+        "trust": 0.049015490806182525
+      }
+    }
+  },
+  "item7_interval_coverage": {
+    "tracking": {
+      "6": 0.47222222222222227,
+      "12": 0.22916666666666666,
+      "25": 0.0
+    },
+    "v2": {
+      "6": 0.8194444444444445,
+      "12": 0.7291666666666666,
+      "25": 0.6666666666666666
+    }
+  },
+  "item9_eig_identification": {
+    "heuristic": {
+      "pref_mae_final": 0.26346343348284684
+    },
+    "eig_dominant": {
+      "pref_mae_final": 0.1380873884539841
+    },
+    "eig_full": {
+      "pref_mae_final": 0.13971064464384153
+    },
+    "disagreement": {
+      "pref_mae_final": 0.1359370311913161
+    }
+  },
+  "item10_drift_delay": {
+    "err_current": {
+      "25": 0.43008314358243777,
+      "35": 0.24327889010473977,
+      "49": 0.22478166440451078
+    },
+    "err_intrinsic_anchor": {
+      "25": 0.432004289459093,
+      "35": 0.4320042894590931,
+      "49": 0.4320042894590931
+    },
+    "recovery_delay_steps_current_pref": 22.6
+  },
+  "secs": 27.3
+}

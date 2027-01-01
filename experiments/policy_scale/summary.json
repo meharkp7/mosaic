@@ -1,0 +1,267 @@
+{
+  "steps": 20480,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "scenarios": {
+    "B2_heterogeneous": {
+      "heuristic": {
+        "engagement": 0.7837497077882289,
+        "trust": 0.10217693741746656
+      },
+      "wellbeing_greedy": {
+        "engagement": 0.6316496707499027,
+        "trust": 0.09947010031787949
+      },
+      "diverse_greedy": {
+        "engagement": 0.6451201219111681,
+        "trust": 0.10238222352806277
+      },
+      "pacing": {
+        "engagement": 1.0297105930745603,
+        "trust": 0.14427345742942488
+      },
+      "unified_tracking": {
+        "engagement": 0.7675782341510058,
+        "trust": 0.09136367798531543
+      },
+      "ppo_selected": {
+        "engagement": 0.7816111223151285,
+        "trust": 0.05165870295203485,
+        "eng_diff_vs_heuristic": -0.002138585473100344,
+        "final_collapsed_seeds": 0
+      },
+      "lagrangian_selected": {
+        "engagement": 0.9595184824119012,
+        "trust": 0.05459054594300431,
+        "eng_diff_vs_heuristic": 0.17576877462367216,
+        "final_collapsed_seeds": 1
+      },
+      "cvar_selected": {
+        "engagement": 0.9744698996345202,
+        "trust": 0.031547242366059415,
+        "eng_diff_vs_heuristic": 0.19072019184629121,
+        "final_collapsed_seeds": 0
+      },
+      "adaptive_selected": {
+        "engagement": 0.9744698996345202,
+        "trust": 0.031547242366059415,
+        "eng_diff_vs_heuristic": 0.19072019184629121,
+        "final_collapsed_seeds": 0
+      }
+    },
+    "B5_shift": {
+      "heuristic": {
+        "engagement": 0.7837497077882289,
+        "trust": 0.10217693741746656
+      },
+      "wellbeing_greedy": {
+        "engagement": 0.6316496707499027,
+        "trust": 0.09947010031787949
+      },
+      "diverse_greedy": {
+        "engagement": 0.6451201219111681,
+        "trust": 0.10238222352806277
+      },
+      "pacing": {
+        "engagement": 1.0297105930745603,
+        "trust": 0.14427345742942488
+      },
+      "unified_tracking": {
+        "engagement": 0.8268983602523804,
+        "trust": 0.07342239597991047
+      },
+      "ppo_selected": {
+        "engagement": 0.7798135926326116,
+        "trust": 0.07703525552267831,
+        "eng_diff_vs_heuristic": -0.003936115155617396,
+        "final_collapsed_seeds": 0
+      },
+      "lagrangian_selected": {
+        "engagement": 0.7878875865290561,
+        "trust": 0.05714393885211788,
+        "eng_diff_vs_heuristic": 0.004137878740827243,
+        "final_collapsed_seeds": 0
+      },
+      "cvar_selected": {
+        "engagement": 0.7759573996067047,
+        "trust": 0.03935369792518539,
+        "eng_diff_vs_heuristic": -0.007792308181524277,
+        "final_collapsed_seeds": 0
+      },
+      "adaptive_selected": {
+        "engagement": 0.8564551164706549,
+        "trust": 0.03815229173141426,
+        "eng_diff_vs_heuristic": 0.07270540868242582,
+        "final_collapsed_seeds": 0
+      }
+    },
+    "B5_shift_ood": {
+      "heuristic": {
+        "engagement": 0.8184180431067943,
+        "trust": 0.17440139105453167
+      },
+      "wellbeing_greedy": {
+        "engagement": 0.5146746732294559,
+        "trust": 0.1337335922618607
+      },
+      "diverse_greedy": {
+        "engagement": 0.7025862827897071,
+        "trust": 0.12081335608687867
+      },
+      "pacing": {
+        "engagement": 0.7848731998354197,
+        "trust": 0.20194943323587283
+      },
+      "unified_tracking": {
+        "engagement": 0.7750243432819843,
+        "trust": 0.10353128161089224
+      },
+      "ppo_selected": {
+        "engagement": 0.7523831902692715,
+        "trust": 0.1106890464699219,
+        "eng_diff_vs_heuristic": -0.06603485283752282
+      },
+      "lagrangian_selected": {
+        "engagement": 0.6652704366793235,
+        "trust": 0.0992673990959078,
+        "eng_diff_vs_heuristic": -0.15314760642747086
+      },
+      "cvar_selected": {
+        "engagement": 0.6918522338072459,
+        "trust": 0.07875939070079972,
+        "eng_diff_vs_heuristic": -0.12656580929954847
+      },
+      "adaptive_selected": {
+        "engagement": 0.7279555405179661,
+        "trust": 0.0894995729294522,
+        "eng_diff_vs_heuristic": -0.0904625025888284
+      }
+    }
+  },
+  "family_holm": {
+    "B2_heterogeneous:wellbeing_greedy": {
+      "p_raw": 0.36251388004278096,
+      "p_holm": 1.0,
+      "eng_diff": -0.15210003703832625
+    },
+    "B2_heterogeneous:diverse_greedy": {
+      "p_raw": 0.40480602277955513,
+      "p_holm": 1.0,
+      "eng_diff": -0.1386295858770609
+    },
+    "B2_heterogeneous:pacing": {
+      "p_raw": 0.2733694025677643,
+      "p_holm": 1.0,
+      "eng_diff": 0.24596088528633117
+    },
+    "B2_heterogeneous:unified_tracking": {
+      "p_raw": 0.9326893865121548,
+      "p_holm": 1.0,
+      "eng_diff": -0.016171473637223245
+    },
+    "B2_heterogeneous:ppo_selected": {
+      "p_raw": 0.9823419557530315,
+      "p_holm": 1.0,
+      "eng_diff": -0.002138585473100344
+    },
+    "B2_heterogeneous:lagrangian_selected": {
+      "p_raw": 0.17593887891082213,
+      "p_holm": 1.0,
+      "eng_diff": 0.17576877462367216
+    },
+    "B2_heterogeneous:cvar_selected": {
+      "p_raw": 0.037406818620453246,
+      "p_holm": 0.8977636468908778,
+      "eng_diff": 0.19072019184629121
+    },
+    "B2_heterogeneous:adaptive_selected": {
+      "p_raw": 0.037406818620453246,
+      "p_holm": 0.8977636468908778,
+      "eng_diff": 0.19072019184629121
+    },
+    "B5_shift:wellbeing_greedy": {
+      "p_raw": 0.36251388004278096,
+      "p_holm": 1.0,
+      "eng_diff": -0.15210003703832625
+    },
+    "B5_shift:diverse_greedy": {
+      "p_raw": 0.40480602277955513,
+      "p_holm": 1.0,
+      "eng_diff": -0.1386295858770609
+    },
+    "B5_shift:pacing": {
+      "p_raw": 0.2733694025677643,
+      "p_holm": 1.0,
+      "eng_diff": 0.24596088528633117
+    },
+    "B5_shift:unified_tracking": {
+      "p_raw": 0.839512983596881,
+      "p_holm": 1.0,
+      "eng_diff": 0.04314865246415138
+    },
+    "B5_shift:ppo_selected": {
+      "p_raw": 0.9690967324973568,
+      "p_holm": 1.0,
+      "eng_diff": -0.003936115155617396
+    },
+    "B5_shift:lagrangian_selected": {
+      "p_raw": 0.9664228121077488,
+      "p_holm": 1.0,
+      "eng_diff": 0.004137878740827243
+    },
+    "B5_shift:cvar_selected": {
+      "p_raw": 0.9417880071818797,
+      "p_holm": 1.0,
+      "eng_diff": -0.007792308181524277
+    },
+    "B5_shift:adaptive_selected": {
+      "p_raw": 0.44837372280238585,
+      "p_holm": 1.0,
+      "eng_diff": 0.07270540868242582
+    },
+    "B5_shift_ood:wellbeing_greedy": {
+      "p_raw": 0.28264435475039956,
+      "p_holm": 1.0,
+      "eng_diff": -0.3037433698773384
+    },
+    "B5_shift_ood:diverse_greedy": {
+      "p_raw": 0.5350788427315348,
+      "p_holm": 1.0,
+      "eng_diff": -0.11583176031708717
+    },
+    "B5_shift_ood:pacing": {
+      "p_raw": 0.6994155828563685,
+      "p_holm": 1.0,
+      "eng_diff": -0.033544843271374705
+    },
+    "B5_shift_ood:unified_tracking": {
+      "p_raw": 0.8833619984867247,
+      "p_holm": 1.0,
+      "eng_diff": -0.04339369982481003
+    },
+    "B5_shift_ood:ppo_selected": {
+      "p_raw": 0.6011446915086051,
+      "p_holm": 1.0,
+      "eng_diff": -0.06603485283752282
+    },
+    "B5_shift_ood:lagrangian_selected": {
+      "p_raw": 0.2979066985701005,
+      "p_holm": 1.0,
+      "eng_diff": -0.15314760642747086
+    },
+    "B5_shift_ood:cvar_selected": {
+      "p_raw": 0.3912313597233806,
+      "p_holm": 1.0,
+      "eng_diff": -0.12656580929954847
+    },
+    "B5_shift_ood:adaptive_selected": {
+      "p_raw": 0.5604141726226689,
+      "p_holm": 1.0,
+      "eng_diff": -0.0904625025888284
+    }
+  },
+  "holm_wins_vs_heuristic": []
+}
